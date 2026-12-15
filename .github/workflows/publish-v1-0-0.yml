@@ -1,0 +1,38 @@
+name: Publish approved v1.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v1-0-0.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.event.before == '39bf59952b33fb580e09c36dde97a759fb9dd5fd' && github.repository == 'garmar1300/Hyrule-Character-Builder'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify approved files and publish only v1.0.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: garmar1300/Hyrule-Character-Builder
+        run: |
+          set -eu
+          for file in Hyrule.html Hyrule-Updater-Windows.zip; do
+            gh api "repos/$GH_REPO/contents/$file?ref=39bf59952b33fb580e09c36dde97a759fb9dd5fd" -H 'Accept: application/vnd.github.raw+json' > "$file"
+          done
+          echo '8c1db028997202841fb3d198bc5e6254b69c143ca1b4b174b93b35d87e466552  Hyrule.html' | sha256sum -c -
+          echo '58d1bde0bf8ea4cf9a4b4a5d06742bc82286012ebdbe5c094435fc017338b9bb  Hyrule-Updater-Windows.zip' | sha256sum -c -
+          cat >notes.txt <<'NOTES'
+          Hyrule 5E Character Builder for Windows
+          
+          Download Hyrule-Updater-Windows.zip below, extract it, and open Hyrule5E.exe. Use Menu → Check for updates for future approved versions.
+          
+          Includes level 1–20 character creation, offline encounter tracking with 319 stat blocks, spell areas and dice, animated resources, and optional Live Party. Live Party sends encrypted character sheets including notes through a public relay. Share invitations privately. Windows execution and live multiplayer have not been verified on separate PCs.
+          
+          Windows ZIP SHA-256: 58d1bde0bf8ea4cf9a4b4a5d06742bc82286012ebdbe5c094435fc017338b9bb
+          
+          HYRULE-STABLE v1.0.0 sha256:8c1db028997202841fb3d198bc5e6254b69c143ca1b4b174b93b35d87e466552
+          NOTES
+          gh release create v1.0.0 Hyrule-Updater-Windows.zip --target 39bf59952b33fb580e09c36dde97a759fb9dd5fd --title 'Hyrule 5E v1.0.0' --notes-file notes.txt --latest
+          test "$(gh api repos/$GH_REPO/releases/latest --jq .tag_name)" = "v1.0.0"
+          gh release download v1.0.0 -p Hyrule-Updater-Windows.zip -D verify
+          cmp Hyrule-Updater-Windows.zip verify/Hyrule-Updater-Windows.zip
