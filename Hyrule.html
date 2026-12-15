@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="hyrule-version" content="v1.1.0">
+<meta name="hyrule-version" content="v1.1.1">
 <title>Hyrule 5E Character Builder</title>
 <style>
   * { box-sizing: border-box; }
@@ -283,7 +283,7 @@ main[data-view=encounter]{max-width:1450px}
 #giftSpells .actions button,#heritageSpells .actions button{white-space:normal}
 #martialStatus:not(:empty){display:block;position:sticky;top:0;background:#174837;color:#fff4cf;padding:10px;z-index:2}
 #martialPanel .actions{align-items:center}#martialPanel .actions button{white-space:normal}
-#martialTraining:not([hidden]){margin-block:14px}#martialBook{margin:14px 0}#features a{font-size:.82em;color:#226347}</style>
+#martialTraining:not([hidden]){margin-block:14px}#martialBook{margin:14px 0}#features a{font-size:.82em;color:#226347}#pathPowers .actions{flex-wrap:wrap}#pathPowers button{white-space:normal}#pathPowers label{display:block;margin:8px 0}#pathPowers select,#pathPowers input{display:block;max-width:100%;width:100%}#pathPowers details{margin:12px 0;padding:12px;border:1px solid #b19751;border-radius:10px}#pathPowers summary{font:bold 18px Georgia;color:#164532;cursor:pointer}</style>
 <header><div class="title-line"><span class="rupee-mark" aria-hidden="true"></span><h1>Hyrule 5E</h1></div><nav class="view-nav" aria-label="Character views">
 <button class="secondary" id="libraryView" aria-pressed="false">My characters</button><button class="secondary" id="buildView" aria-pressed="true">Builder</button><button class="secondary" id="playView" aria-pressed="false">Character sheet</button><button class="secondary" id="encounterView" aria-pressed="false">Encounter</button><button class="secondary" id="partyView">Live Party</button>
 <details id="menu"><summary>Menu</summary><div><button data-action="libraryNew">New character</button><button data-action="saveFromSheet">Save character</button><button data-action="importFile">Import from file</button><button data-action="exportCharacter">Export to file</button><button id="releaseMenu">Check for updates</button><button data-action="print">Print sheet</button></div></details></nav></header>
@@ -876,7 +876,7 @@ to permit their use in free software.
 <label id="martialSaveBox">Indomitable • save to reroll<select id="martialSave"><option value="0">STR</option><option value="1">DEX</option><option value="2">CON</option><option value="3">INT</option><option value="4">WIS</option><option value="5">CHA</option></select></label><output id="martialStatus" role="status"></output><div id="martialPanel"></div></details>
 <details><summary>Combat options</summary><button id="calledShot">Called shot · 2 SP</button><label class="check"><input id="maximizeDamage" type="checkbox"> Maximize weapon damage</label><label>Attack notes<textarea id="attackNotes"></textarea></label></details>
 <output id="combatStatus"></output></div>
-<div data-sheet-panel="Spells"><div id="heritageSpells"></div><p role="status" id="heritageStatus"></p><h3>Spellcasting</h3><div id="featSpells"></div><div id="rankUses" class="small"></div><p id="sheetCasting"></p><details class="spellInfo"><summary>Spell index · all classes</summary><p>Reference only. Use Class to prepare or learn spells. Feature spells require their listed source.</p><label>Spell list<select id="refList"></select></label><label>Level<select id="refRank"></select></label><label>Search<input id="refQuery" type="search" placeholder="Spell name"></label><select id="refMatch" aria-label="Matching spells"></select><div id="refResult"></div></details><div id="giftSpells"></div><div id="grants"></div><div id="sheetSpells"></div><button id="editMagic">Manage spells in Class</button><output id="castStatus"></output></div>
+<div data-sheet-panel="Spells"><div id="heritageSpells"></div><p role="status" id="heritageStatus"></p><h3>Spellcasting</h3><div id="featSpells"></div><div id="rankUses" class="small"></div><p id="sheetCasting"></p><details class="spellInfo"><summary>Spell index · all classes</summary><p>Reference only. Use Class to prepare or learn spells. Feature spells require their listed source.</p><label>Spell list<select id="refList"></select></label><label>Level<select id="refRank"></select></label><label>Search<input id="refQuery" type="search" placeholder="Spell name"></label><select id="refMatch" aria-label="Matching spells"></select><div id="refResult"></div></details><details id="casterBook" class="spellInfo"><summary>Class abilities &amp; notes</summary><div id="casterNotes"></div></details><div id="pathPowers"></div><div id="giftSpells"></div><div id="grants"></div><div id="sheetSpells"></div><button id="editMagic">Manage spells in Class</button><output id="castStatus"></output></div>
 <div data-sheet-panel="Inventory"><div class="pair"><label>Rupees<input id="wallet" type="number" min="0"></label><button id="editGear">Add equipment</button></div><div id="sheetInventory"></div><label>Pack & custom items<textarea id="pack"></textarea></label><p id="inventoryNotes" hidden></p></div>
 <div data-sheet-panel="Features"><div id="heritageFeatures"></div><p role="status" id="featureStatus"></p><div id="featList"></div><h3>Class progression</h3><ol id="features"></ol><div id="sheetDetails"></div><h3>Custom features</h3><div id="uses"></div><div class="pair"><input id="featName" aria-label="Feature name" placeholder="Feature name"><input id="featMax" aria-label="Uses" type="number" min="1" value="1"></div><select id="recharge" aria-label="Recharge"><option>Short rest</option><option>Long rest</option><option>Manual</option></select><button id="newFeat">Add feature</button></div>
 <div data-sheet-panel="Journal"><h3>Session notes</h3><textarea id="journal" rows="12" placeholder="Quests, NPCs, clues and treasure"></textarea><h3>Character</h3><p id="story" class="entry"></p></div>
@@ -1429,6 +1429,7 @@ Zonai|3344|30|||Ultrahand, Ascend, Autobuild, Recall and Fuse
     const milestones=[1,...(gw?[3,5]:[4]),...(path==='Opportunist'?[10]:[]),...(path==='Fighter'?[6]:[]),8,12,...(path==="Fighter"?[18]:[]),16,19].filter(n=>n<=level).sort((a,b)=>a-b);
     const improvements={},raised=new Set(),caps=abilities.map(()=>20),featOptions={},feats=[],skills={...combat.skills},upgrade=new Set(),saveBonus=new Set();let shieldTraining=false;
     for(const k of [...ancestry.trained,...(d.grants||[])])skills[k]=Math.max(1,+skills[k]||0);
+    if(className==='Researcher'&&level>=3&&studySkills.includes(combat.giftChoices?.study))skills[combat.giftChoices.study]=Math.min(2,1+(+skills[combat.giftChoices.study]||0));
     for(const k of d.expert||[])if(skills[k])skills[k]=2;
     for(const n of milestones){
       const pick={...combat.advances?.[className+'-'+n]};if(Object.hasOwn(legacyNames,pick.feat))pick.feat=legacyNames[pick.feat];
@@ -1514,6 +1515,12 @@ Zonai|3344|30|||Ultrahand, Ascend, Autobuild, Recall and Fuse
     const bonusStyle=choice[validSubclass+'Style'];
     if((validSubclass==='Skirmisher'||validSubclass==='Archer'&&style==='Archery'&&!rs||validSubclass==='Darknut'&&style==='Defense')&&stylePools.Fighter.split('|').includes(bonusStyle))styles.push(bonusStyle);
     for(const x of feats)if(x.name==='Trained Warrior')styles.push(x.pick.focus);
+    if(level>=2&&['Forest','Shadow'].includes(validSubclass)){
+ const chosen=combat.giftChoices?.['expert'+validSubclass];
+ if(skills[chosen]===1)skills[chosen]=2
+ }
+ if(level>=2&&validSubclass==='Water')for(let j=0;j<3;j++){const k=combat.giftChoices?.['deep'+j];if(['Nature','Survival'].includes(k))skills[k]=Math.max(skills[k]||0,1)}
+ if(className==='Scion'&&level>=18&&['DEX','WIS'].includes(combat.giftChoices?.reflex))saveBonus.add(abilities.indexOf(combat.giftChoices.reflex));
     if(className==='Hunter'&&level>=6)saveBonus.add(saveBonus.has(4)||spec.saves.includes(4)?5:4);
     if(validSubclass==='Hatamoto'&&level>=17)for(let i=0;i<6;i++)saveBonus.add(i);
     if(validSubclass==='Skirmisher'&&level>=14&&fortOptions.includes(choice.fort))saveBonus.add(abilities.indexOf(choice.fort));
@@ -1564,7 +1571,7 @@ Zonai|3344|30|||Ultrahand, Ascend, Autobuild, Recall and Fuse
     if(has('Vessel of Stamina'))stamina+=Math.floor(level/2);
     if(techs.includes('Greater Stamina'))stamina+=Math.ceil(level/2);const bulk = validSubclass === 'Sword Savage';
     magic=(magic||0)+(ancestry.mp||0)+(feats.some(x=>x.name==='Trained Twili'&&x.pick.focus==='Elegant Twili')?2:0);
-    const hp = spec ? (race==="Goron"&&(variant==="Cave Goron"||gw)?level:0)+ (has("Tough as Nails")?(bulk?feats.find(x=>x.name==="Tough as Nails").n:level):0)+ Math.max(1, spec.die + con) + (level - 1) * Math.max(1, spec.die / 2 + 1 + con + (bulk ? 1 : 0)) + (gw&&validSubclass==='Hatamoto'?5-level:['Brute','Darknut','Earth'].includes(validSubclass)&&level>=2?(spec.race?level-5:level):0) : undefined;
+    const hdSize=validSubclass==='Demon'?10:spec?.die;const hp = spec ? (validSubclass==='Demon'?2:0)+ (race==="Goron"&&(variant==="Cave Goron"||gw)?level:0)+ (has("Tough as Nails")?(bulk?feats.find(x=>x.name==="Tough as Nails").n:level):0)+ Math.max(1, hdSize + con) + (level - 1) * Math.max(1, hdSize / 2 + 1 + con + (bulk ? 1 : 0)) + (gw&&validSubclass==='Hatamoto'?5-level:validSubclass==='Earth'&&level>=2?level+1:['Brute','Darknut'].includes(validSubclass)&&level>=2?(spec.race?level-5:level):0) : undefined;
     const strikeIndex={Assassin:1,Garo:3,Instrumentalist:5,Mystic:4,Picaroon:5,Skirmisher:1,Survivor:4}[validSubclass];
  const sneak=path==='Opportunist'&&level>=2?level+(level>=3?(op?(d.strikeStat==='CHA'?cha:wis):mods[strikeIndex]||0):0):0;
     const rows=spec?.race?[...martialTable[className],...(martialTable[validSubclass]||martialTable[path]).slice(5)]:martialTable[validSubclass]||martialTable[className]||progression[validSubclass]||progression[className];
@@ -1577,13 +1584,59 @@ Zonai|3344|30|||Ultrahand, Ascend, Autobuild, Recall and Fuse
       if(rs&&n===3)row+=' · DC '+(8+pb+dex);
       if(op&&n===3)row+=' · '+(d.strikeStat||'Choose ability');
       if(op&&n===4)row+=' · '+(d.battleStat||'Choose ability');
-      if(path==='Opportunist'&&n===10)row='Ability Score Improvement';if(className==='Scion'&&n===2)row='Patron Affinity, Spell Versatility';const text=row==='—'?(casting!==undefined?'Spell progression · rank '+Math.min(9,Math.ceil(n/(className==='Sage'||className==='Researcher'?2:4))):'Class progression'):row;
+      if(path==='Opportunist'&&n===10)row='Ability Score Improvement';if(className==='Scion'){
+ if(n===2)row='Patron Affinity, Spell Versatility';
+ if(n===5)row=row.replace('Spell Versatility, ','').replace('Spell Versatility','Spell progression');
+ if(n===6)row+=', Spell Resilience';
+ if(n===10)row+=', Patron’s Boon';
+ if(validSubclass==='Mask'&&n===7)row+=', Expert Shapechanger';
+ if(validSubclass==='Mask'&&n===8)row=row.replace(', Expert Shapechanger','');
+ }
+ if(className==='Researcher'){
+ if(n===5)row='Spell Surge';
+ if(n===7)row='Magic Sense';
+ if(n===8)row=row.replace(', Magic Sense','');
+ if(validSubclass==='Witch'&&n===2)row+=', Ritual Adept';
+ }
+ const extra=({Time:{2:'Sylvanism',6:'Time Tamper'},Lightning:{2:'Electrified Strikes',10:'Power of Lightning'},Occultist:{2:'Occult subject and mutations'},Sword:{3:'Blade Art'},Demon:{20:'Reality Break'}})[validSubclass]?.[n];
+ if(extra)row=row.replace(/Sage Domain feature|School of Research|Scion Patron feature/,extra);
+ const pathRows={
+ Occultist:{2:'School of Research, Magic Points, Occult Proficiencies, Occult Mutations',3:'Studied Skill, Magic Recovery',4:'Ability Score Improvement',6:'Fabricated Fate',10:'Enigmatic Mind',14:'Mutation Savant',16:'Ability Score Improvement',17:'Spell Resistance',18:'Occult Provost',20:'Eldritch Mastery'},
+ Lightning:{2:'Bonus Proficiencies, Desert Warrior, Electrified Strikes',6:'Ride the Lightning',14:'Stupefy',18:'Vigorous Aura'},
+ Time:{2:'Bonus Proficiencies, Equalize Fate, Extra Cantrip',10:'Predictable Outcomes',14:'Temporal Interrupt',18:'Prudent Aura'},
+ Sword:{1:'Bonus Proficiencies, Lesser Sword Spirit, Spellcasting, Ethereal Energy',3:'Blade Arts, Dowsing',7:'Greater Sword Spirit, Arcana Unleashed',11:'Extra Attack',15:'Two Minds, One Blade',20:'Master Sword Spirit, Patron’s Champion, Lengthened Longevity'},
+ Demon:{1:'Spellcasting, Bonus Proficiencies, Demon’s Vitality',3:'Demon Form, Innate Occultation',7:'Vestigial Fortitude, Defy Fate',11:'Extra Attack, Demonic Mutation',15:'Lingering Will',20:'Demon Incarnate, Patron’s Champion, Lengthened Longevity'}};
+ if(className==='Scion')row=({5:'Patron’s Form',6:'Spell Resilience',8:'Ability Score Improvement',9:'Immutable',10:'Patron’s Boon',13:'Foremost Scion',17:'Foremost Scion improvement'})[n]||row;
+ row=pathRows[validSubclass]?.[n]||row;
+ const revisions={
+ Earth:{2:'Bonus Proficiencies, Resonant Stance, Grit',6:'Earthen Safeguard',10:'Moldable Magic',14:'Restrictive Earthwork',18:'Stalwart Aura'},
+ Fire:{2:'Bonus Proficiencies, Wise Defense, Blazing Cantrip',6:'Rising Flames',10:'Heat Sense, Blazing Fury',14:'Furious Flame',18:'Fireproof Aura'},
+ Forest:{2:'Bonus Proficiencies, Nimble Forester, Extra Cantrips',6:'Living Shelter',10:'Nature’s Sanctuary',14:'Forest’s Curse',18:'Wild Aura'},
+ Light:{2:'Bonus Proficiencies, Radiant Flare, Burst of Dawn',6:'Radiant Ward',10:'Searing Ray',14:'Sealing Curse',18:'Brilliant Aura'},
+ Shadow:{2:'Bonus Proficiencies, Unarmored Defense, Disciple of Shadows',6:'Enveloping Darkness',10:'Swift Shadows',14:'Ensnaring Curse',18:'Truthful Aura'},
+ Spirit:{2:'Bonus Proficiencies, Spirit Reprieve, Wise Defense',6:'Seal Away',10:'Expanded Sanctum',14:'Immortal Soul',18:'Purifying Aura'},
+ Water:{2:'Bonus Proficiencies, Lessons from the Deep, Wave of Reprisal',6:'Power of Water',10:'Surging Currents',14:'Sinking Feeling',18:'Remedial Aura'},
+ Wind:{2:'Bonus Proficiencies, Gale Step, Air Sense',6:'Wind Walking',10:'One with the Wind',14:'Grounding Winds',18:'Emancipation Aura'},
+ Witch:{2:'School of Research, Bonus Proficiencies, Ritual Adept, Witch’s Broom',10:'Multitasking, Syrup’s Medicine',14:'Varied Learning, Improved Multitasking',18:'Mastered Multitasking, Witch’s Flight'},
+ Technomancer:{6:'Ancient Weaponry',10:'Ancient Armor, War Magic',14:'Expert Craftsman, Ready for Battle',18:'Ancient Surplus',20:'Master of the Ancient'},
+ Wizzrobe:{14:'Elemental Paragon, Sculpted Spells',18:'Piercing Magic, Weather Permeation',20:'Master Wizzrobe'},
+ Dragon:{1:'Bonus Proficiencies, Draconic Fortitude, Spellcasting',7:'Honed Strikes, Draconis Fundamentum',11:'Dragon Resilience, Extra Attack',15:'Weak Point Fighter'},
+ Fairy:{1:'Spellcasting, Bonus Proficiencies, Restful Recovery',3:'Enhanced Magic, Smiting Attack',7:'Fairy Form, Mending Magic'},
+ Mask:{1:'Spellcasting, Bonus Proficiencies, Masquerade',3:'Enduring Mask, Bewitching Gaze',7:'Expert Shapechanger, Shifter’s Craft',11:'Two-Faced'},
+ Poe:{1:'Spellcasting, Bonus Proficiencies, Poe Levitation, Soul Drinker',3:'Poe Vanish, Well of Power, Phantom Tongue',7:'Memories of the Dead, Necrotic Power, Undead Resilience',15:'Improved Undead Resilience, Nether Knowledge'}
+ };
+ row=revisions[validSubclass]?.[n]||row;
+ if(className==='Scion'&&n===20)row=row.replace('True Patron','Patron’s Champion');
+ if(className==='Sage'&&(n===9||n===15))row='Sacred Sage ('+(n===9?3:4)+' uses)';
+ 
+ if(className==='Researcher'&&[3,4,16,17].includes(n))row=pathRows.Occultist[n];
+ const text=row==='—'?(casting!==undefined?'Spell progression · rank '+Math.min(9,Math.ceil(n/(className==='Sage'||className==='Researcher'?2:4))):'Class progression'):row;
       return text+(milestones.includes(n)&&(n!==1||improvements[n])?' · '+(improvements[n]||'Choose in Class'):'');
     }):[];
     const shell=race==='Maiamai',hide=['Goron','Deku Scrub','Korok','Zora','Tokay','Wolfos'].includes(race)?13+dex:0;
-    const ac=shell?17:Math.max(hide,gw||styles.includes('Unarmored Defense')?10+dex+(op?wis:con):styles.includes('Canny Defense')?10+dex+int:0,10+(['Mystic','Shadow','Spirit'].includes(validSubclass)?dex+wis:className==='Researcher'||validSubclass==='Fire'&&level>=2?Math.max(dex,wis):dex));
-    const attacks=sell.includes('Flurry Rush')?3:(gw||rs)&&level>=5&&!(validSubclass==='Brute'&&level>=11)?2:validSubclass==='Brute'&&level>=11?(level===20?4:3):['Hunter','Oathsworn','Fighter'].includes(className)&&level>=5||['Skirmisher','Survivor'].includes(validSubclass)&&level>=7?2:1;
-    return {smite:className==='Oathsworn'&&level>=2&&oathTypes[validSubclass]?.includes(choice['smite'+validSubclass])?choice['smite'+validSubclass]:'oath',techs,sell,talentSet:d.talents||[],styles,jack:d.talents?.filter(x=>x==='Jack of All Trades').length||0,weaponTalent:d.talents?.includes('Weapon Training'),gw,rs,op,sneak,training,monk,agile:rs&&level>=4||validSubclass==='Brute'&&!spec.race||validSubclass==='Skirmisher'&&level>=11,fist:gw?(level>=4?8:6):validSubclass==='Hatamoto'?level>=19?12:level>=14?10:level>=9?8:level>=4?6:4:monk?6:0,ancestry,hide,shell,featOptions,feats,skills,has,acExtra,pb,milestones,improvements,ac,attacks,hitDie:gw&&validSubclass==='Hatamoto'?10:bulk||['Brute','Darknut'].includes(validSubclass)&&!rs?12:spec?Math.min(12,spec.die+(has("Tough as Nails")?2:0)):undefined,scores:finalScores, mods, hp, magic, stamina, initiative:(validSubclass==='Stalker'&&choice.ambushInit==='INT'?int:wis)+init+(op&&level>=4?(d.battleStat==='CHA'?cha:dex):className==='Opportunist'&&level>=5||validSubclass==='Archer'&&level>=11?dex:validSubclass==='Sword Savage'&&level>=7?mods[0]:validSubclass==='Hatamoto'&&level>=7?choice.hatInit==='DEX'?dex:mods[0]:0),alternateInitiative:undefined,
+    const ac=shell?17:Math.max(hide,gw||styles.includes('Unarmored Defense')?10+dex+(op?wis:con):styles.includes('Canny Defense')?10+dex+int:0,10+(validSubclass==='Mystic'||validSubclass==='Shadow'&&level>=2?dex+wis:className==='Researcher'||['Fire','Spirit'].includes(validSubclass)&&level>=2?Math.max(dex,wis):dex));
+    const attacks=validSubclass==='Technomancer'&&level>=10||['Sword','Demon','Dragon'].includes(validSubclass)&&level>=11?2:sell.includes('Flurry Rush')?3:(gw||rs)&&level>=5&&!(validSubclass==='Brute'&&level>=11)?2:validSubclass==='Brute'&&level>=11?(level===20?4:3):['Hunter','Oathsworn','Fighter'].includes(className)&&level>=5||['Skirmisher','Survivor'].includes(validSubclass)&&level>=7?2:1;
+    return {smite:className==='Oathsworn'&&level>=2&&oathTypes[validSubclass]?.includes(choice['smite'+validSubclass])?choice['smite'+validSubclass]:'oath',techs,sell,talentSet:d.talents||[],styles,jack:d.talents?.filter(x=>x==='Jack of All Trades').length||0,weaponTalent:d.talents?.includes('Weapon Training'),gw,rs,op,sneak,training,monk,agile:rs&&level>=4||validSubclass==='Brute'&&!spec.race||validSubclass==='Skirmisher'&&level>=11,fist:gw?(level>=4?8:6):validSubclass==='Hatamoto'?level>=19?12:level>=14?10:level>=9?8:level>=4?6:4:monk?6:0,ancestry,hide,shell,featOptions,feats,skills,has,acExtra,pb,milestones,improvements,ac,attacks,hitDie:validSubclass==="Demon"||validSubclass==='Earth'&&level>=2?10:gw&&validSubclass==='Hatamoto'?10:bulk||['Brute','Darknut'].includes(validSubclass)&&!rs?12:spec?Math.min(12,spec.die+(has("Tough as Nails")?2:0)):undefined,scores:finalScores, mods, hp, magic, stamina, initiative:(validSubclass==='Technomancer'&&level>=14&&combat.giftChoices?.ready==='INT'?int:validSubclass==='Stalker'&&choice.ambushInit==='INT'?int:wis)+init+(op&&level>=4?(d.battleStat==='CHA'?cha:dex):className==='Opportunist'&&level>=5||validSubclass==='Archer'&&level>=11?dex:validSubclass==='Sword Savage'&&level>=7?mods[0]:validSubclass==='Hatamoto'&&level>=7?choice.hatInit==='DEX'?dex:mods[0]:0),alternateInitiative:undefined,
       subclass:validSubclass, casting, cantrips, spells, maxSpell, prepared, features, movement:[rs&&level>=5?'Fly 50 ft. and hover with wing room':has('Incorporeal Specter')?'Fly 50 ft. · hover':ancestry.movement,d.travel].filter(Boolean).join(' · '),
       speed:ancestry.speed === undefined ? undefined : ancestry.speed + (validSubclass==='Hatamoto'&&!gw?5*Math.floor((level+1)/3):0)+(has("Imperceptible Picori")?5:0) + (has("Pegasus")?10:0) + (validSubclass==='Mystic'?(level>=17?30:level>=11?20:10):validSubclass==='Spirit'&&level>=2?10:0),
       saves:mods.map((mod, i) => mod + (spec?.saves.includes(i)||saveBonus.has(i) ? pb : 0))};
@@ -1627,7 +1680,15 @@ function updateCombat(values, limits, operation, amount) {
   }
   if (operation === 'shortRest') state.currentStamina = stamina - state.spellStamina;
   if (operation === 'longRest') Object.assign(state, { currentHP:hp, tempHP:0, currentMagic:magic, currentStamina:stamina, spellStamina:0 });
-  if(operation==='damage'&&amount>0)state.stable=false;
+  if(operation==='nextTurn'){
+ state.stance=Math.max(0,(state.stance||0)-1);state.wingRenew=!!state.turnArts?.wings;state.dragonWindow=false;
+ state.dragonRounds=Math.max(0,(state.dragonRounds||0)-1);
+ state.banes=(state.banes||[]).map(x=>({...x,rounds:(x.rounds||10)-1})).filter(x=>x.rounds>0);
+ }
+ if(operation==='damage'&&amount>0&&limits.subclass==='Dragon')state.dragonWindow=state.currentHP<=hp/2;
+ if(operation==='nextTurn'&&state.spirit)state.spirit=state.spirit.rounds<=1?null:{...state.spirit,rounds:state.spirit.rounds-1};
+ if(operation==='damage'&&amount>0){state.stable=false;if(!state.currentHP){state.stance=0;state.patronForm=false;state.banes=[];if(values.currentHP>0)state.willRolled=false}}
+ if(state.currentHP)state.willRolled=false;if(!state.currentHP&&state.giftChoices)state.giftChoices={...state.giftChoices,focus1:'',focus2:''};
   if(state.currentHP>0)state.stable=false;
   if (state.currentHP > 0) Object.assign(state, { deathSuccess:0, deathFailure:0 });
   if(operation==='shortRest'||operation==='longRest')resetMartial(state,operation==='longRest');if (operation === 'nextTurn' || operation === 'longRest') Object.assign(state, { turnArts:{},flurry:false,spiritTurn:false,rooted:false,aim:false,featDash:false, actionUsed:false, bonusUsed:false, reactionUsed:false, movementUsed:0 });
@@ -1679,10 +1740,17 @@ function kitTraining(c,s,r){
 function applyDefense(d,r){
  const gear=combat.gear||[],body=gear.find(x=>x.on&&Object.hasOwn(suits,x.name)),shield=gear.find(x=>x.on&&Object.hasOwn(guards,x.name));
  const a=suits[body?.name],b=guards[shield?.name],t=kitTraining(d.className,r.subclass,r),notes=[];
+ r.lightOnly=!a||a[1]===99;
+ if(r.subclass==='Lightning'&&d.level>=2&&r.lightOnly){r.speed+=10;if(!a&&!b)r.ac=Math.max(r.ac,10+r.mods[1]+r.mods[4])}
+ if(r.subclass==='Demon'&&!a&&!r.shell)r.ac=Math.max(r.ac,10+r.mods[5]);
  if(a&&r.shell)notes.push('Maiamai cannot wear body armor. Shell AC applies.');
- else if(a)r.ac=Math.max(d.race==='Wolfos'?0:r.hide,a[0]+(a[1]?Math.min(a[1],r.mods[1]):0));
+ else if(a)r.ac=Math.max(d.race==='Wolfos'?0:r.hide,a[0]+(a[1]?Math.min(a[1],r.subclass==="Demon"?Math.max(r.mods[1],r.mods[5]):d.className==="Researcher"||["Spirit","Fire"].includes(r.subclass)&&d.level>=2?Math.max(r.mods[1],r.mods[4]):r.mods[1]):0));
+ if(r.subclass==='Demon'&&combat.demonActive&&d.level>=3){
+ const vs=vestiges(combat,d.level);if(!a&&!r.shell&&vs.includes(5))r.ac=Math.max(r.ac,10+r.mods[1]+r.mods[2]);if(vs.includes(16))r.ac++
+ }
  if(a&&r.styles.includes('Defense'))r.ac++;
  if(a&&r.subclass==='Darknut'&&d.level>=3&&combat.darkSuit===body.name){r.ac++;notes.push('Darknut Armor • use only the higher magical or class bonus.')}
+ if(!a&&b&&r.subclass==='Shadow'&&!r.shell)r.ac=Math.max(r.hide,10+r.mods[1]);
  if(b)r.ac+=b[0];
  if(shield&&inventory.some(x=>x.equipped&&['Crusher','Greatclub','Scythe','Light Crossbow','Shortbow','Slingshot','Glaive','Halberd','Greataxe','Pike','Greatsword','Megaton Hammer','Moblin Spear','Duplex Bow','Heavy Crossbow','Longbow','Deku Stick'].includes(x.name)))notes.push('Unequip your shield before using a two-handed weapon.');
  const req=(a?.[2]||0)+(b?.[2]||0);
@@ -1919,6 +1987,7 @@ function showBuildStep(index) {
 }
 
 const panels=['Abilities','Combat','Spells'];
+const studySkills=['Investigation','Arcana','History','Medicine','Nature','Religion'];
 const skillGroups=[['Athletics'],['Acrobatics','Sleight of Hand','Stealth'],[],['Arcana','History','Investigation','Nature','Religion'],['Animal Handling','Insight','Medicine','Perception','Survival'],['Deception','Intimidation','Performance','Persuasion']];
 const tags=['Blinded','Charmed','Deafened','Frightened','Grappled','Incapacitated','Invisible','Paralyzed','Petrified','Poisoned','Prone','Restrained','Stunned','Unconscious','Concentrating'];
 function mount(index,label){
@@ -1948,10 +2017,10 @@ function fringe(p){return p?0:Number(byId('variant').value==='Fringe-Dweller')+(
 function useSkill(name,i){
  const cunning=byId('race').value==='Sheikah'&&['Stealth','Deception'].includes(name)?dice(4):0;
  const mod=cunning+fringe(+combatLimits.skills?.[name])+combatLimits.mods[i]+combatLimits.pb*combatNumber(combatLimits.skills?.[name],0,2);
- const mode=byId('rollMode').value,better=name==='Athletics'&&(combatLimits.subclass==='Brute'&&byId('className').value==='Fighter'||combat.raging);
+ const mode=byId('rollMode').value,better=combatLimits.subclass==='Forest'&&+byId('level').value>=2&&combat.giftChoices?.woodland==='Yes'&&['Perception','Survival'].includes(name)||combatLimits.subclass==='Witch'&&+byId('level').value===20&&['History','Arcana'].includes(name)||name==='Athletics'&&(combatLimits.subclass==='Brute'&&byId('className').value==='Fighter'||combat.raging);
  let raw=rollD20(better?(mode==='disadvantage'?'normal':'advantage'):mode,dice);
  if(raw<3&&combatLimits.feats.some(f=>f.name==='Expert'&&f.pick.skill0===name)&&window.confirm('Expert · reroll '+raw+'?'))raw=dice(20);
- const die=(combatLimits.op||byId('className').value==='Opportunist')&&+byId('level').value>=9&&+combatLimits.skills?.[name]>0?Math.max(10,raw):raw;
+ const die=combatLimits.subclass==='Time'&&+byId('level').value>=10&&+combatLimits.skills?.[name]>=1?Math.max(10,raw):(combatLimits.op||byId('className').value==='Opportunist')&&+byId('level').value>=9&&+combatLimits.skills?.[name]>0?Math.max(10,raw):raw;
  logEvent(name+(cunning?' (includes +'+cunning+' from Cunning)':'')+' '+(die+mod)+' ('+die+' '+signed(mod)+')');
 }
 function refreshSkills(){
@@ -1975,7 +2044,9 @@ function conditionView(){
  byId('chips').replaceChildren(...tags.map(t=>{
   const active=selected.some(v=>v.toLowerCase()===t.toLowerCase());
   const chip=button(t,()=>{combat.conditions=(active?selected.filter(v=>v.toLowerCase()!==t.toLowerCase()):[...selected,t]).join(', ');writeCombat();logEvent(t+(active?' removed':' applied'))});
-  chip.setAttribute('aria-pressed',String(active));return chip;
+  const aura=combatLimits.subclass==='Lightning'&&+byId('level').value>=18&&+combat.currentHP>0&&!selected.some(x=>/Incapacitated|Unconscious|Petrified|Stunned|Paralyzed/i.test(x));
+ if(aura&&!active&&['Stunned','Paralyzed'].includes(t)){chip.disabled=true;chip.title='Vigorous Aura'}
+ chip.setAttribute('aria-pressed',String(active));return chip;
  }));
 }
 function rankUses(){
@@ -2077,7 +2148,8 @@ function limitedUse(){
  const box=byId('limited');box.replaceChildren();
  const name=cls==='Sage'&&level>=5?'Bless or Bane':'';
  if(!name)return;
- const max=cls==='Sage'?(level>=15?3:level>=9?2:1):(level>=17?3:level>=13?2:1);
+ if(cls==='Sage'&&combatLimits?.subclass){box.append('Bless or Bane • manage targets in Play → Spells.');return}
+ const max=cls==='Sage'?(level>=15?4:level>=9?3:2):(level>=17?3:level>=13?2:1);
  const used=combatNumber(combat.uses?.[cls],0,max);
  const change=n=>{combat.uses={...combat.uses,[cls]:used+n};limitedUse();logEvent(name+' · '+(max-used-n)+' remaining')};
  const use=button('Use',()=>change(1)),undo=button('Restore',()=>change(-1));
@@ -2099,7 +2171,12 @@ function rest(op){
  const heal=rolls.reduce((a,n)=>a+Math.max(0,n+(combatLimits.has("Master of Medicine")?Math.max(...combatLimits.mods.slice(2,5)):combatLimits.mods[2])),0);
  const old=updateCombat(combat,combatLimits).currentHP;
  combat=updateCombat(combat,combatLimits,op);
- combat.giftUses=long?{}:{long:combat.giftUses?.long};combat.innateUsed=long?{}:{long:combat.innateUsed?.long};combat.vesselUses=0;if(long){combat.containerUses=0;combat.bolster=0;combat.powers={};combat.maskDiscount=0;combat.stolen='';combat.theftSpent=false;}
+ combat.spirit=null;combat.recoveryReady=!long&&byId('className').value==='Researcher'&&level>=3;
+ combat.formsSpent=long?0:Math.max(0,(combat.formsSpent||0)-1);
+ if(long){combat.pathUses={};combat.banes=[];combat.willRolled=false}
+ if(level<20||combat.lastStand)endDemon(combat);
+ combat.stance=0;combat.wingRenew=false;combat.dragonRounds=0;combat.banes=[];combat.dragonWindow=false;
+  combat.giftUses=long?{}:{long:combat.giftUses?.long};combat.innateUsed=long?{}:{long:combat.innateUsed?.long};combat.vesselUses=0;if(long){combat.giftChoices={...combat.giftChoices,focus1:'',focus2:''};combat.containerUses=0;combat.bolster=0;combat.powers={};combat.maskDiscount=0;combat.stolen='';combat.theftSpent=false;}
  if(!long&&combatLimits.has('Magic Container')&&combat.currentMagic<=2&&(combat.containerUses||0)<2&&combat.currentMagic<combatLimits.magic){combat.currentMagic=Math.min(combatLimits.magic,combat.currentMagic+combatLimits.pb);combat.containerUses=(combat.containerUses||0)+1}
  if(long&&combatLimits.has('Hearty'))combat.tempHP=Math.max(0,combatLimits.pb+combatLimits.mods[2]);
  combat.heartyUsed=false;
@@ -2107,7 +2184,7 @@ function rest(op){
  if(long){combat.uses={};combat.high={};combat.miracle=false;}combat.garoUsed=false;combat.garoCounts={};if(long)combat.boons=0;combat.usedHD=long?Math.max(0,used-Math.max(1,Math.floor(level/2))):used+count;
  for(const f of listOf('counters').filter(Boolean))if(f.reset==='Short rest'||long&&f.reset==='Long rest')f.left=f.max;
  byId('spendHD').value=0;draw();counters();
- logEvent(long?'Long rest · HP, MP and SP restored. '+(used-combat.usedHD)+' hit dice recovered.':'Short rest · '+(count?'rolled '+rolls.join(', ')+' · ':'')+(combat.currentHP-old)+' HP recovered. Spell stamina stays spent.');
+ logEvent(long?'Long rest · HP, MP and SP restored. '+(used-combat.usedHD)+' hit dice recovered.':'Short rest · '+(count?'rolled '+rolls.join(', ')+' · ':'')+(combat.currentHP-old)+' HP recovered. '+'Spell stamina stays spent.');
 }
 function deathSave(){
  const n=dice(20);let c=updateCombat(combat,combatLimits);
@@ -2152,7 +2229,7 @@ function setupPlay(){
 }
 
 function writeCombat() {
-  martialPanel();byId('martialBook').hidden=byId('martialPanel').hidden;byId('martialSaveBox').hidden=!((byId('className').value==='Fighter'||combatLimits.gw||combatLimits.rs)&&+byId('level').value>=9);
+  pathPanel();martialPanel();byId('martialBook').hidden=byId('martialPanel').hidden;byId('martialSaveBox').hidden=!((byId('className').value==='Fighter'||combatLimits.gw||combatLimits.rs)&&+byId('level').value>=9);
   const result = updateCombat(combat, combatLimits);
   for (const id of combatNumbers) byId(id).value = result[id]??0;
   for (const id of combatChecks) byId(id).checked = Boolean(result[id]);
@@ -2174,7 +2251,7 @@ function combatChanged(event) {
   const input = event.target;
   if (combatNumbers.includes(input.id) || combatText.includes(input.id)) combat[input.id] = input.value;
   if (combatChecks.includes(input.id)) combat[input.id] = input.checked;
- if(input.id==='conditions')conditionView();if(combatNumbers.includes(input.id)||combatChecks.includes(input.id)||input.id==='combatAmount')martialPanel();
+ if(input.id==='conditions')conditionView();if(combatChecks.includes(input.id)||combatText.includes(input.id))pathPanel();if(combatNumbers.includes(input.id)||combatChecks.includes(input.id)||input.id==='combatAmount')martialPanel();
  if(combatNumbers.includes(input.id)||input.id==='goal'){vitals();heritageView(read(),combatLimits)}
 }
 
@@ -2491,7 +2568,8 @@ function renderInventory(draft, result) {
  if(!ranged&&draft.className==='Oathsworn'&&draft.level>=11)attack.improved=true;
     const toHit = button('Roll attack', () => {
       const adv=combat.aim||combat.spiritTurn||!ranged&&combat.turnArts?.['Reckless Attack'],mode=byId('rollMode').value;
-      const die=rollD20(adv?(mode==='disadvantage'?'normal':'advantage'):mode,dice);
+      const rolled=rollD20(adv?(mode==='disadvantage'?'normal':'advantage'):mode,dice);
+ const die=result.subclass==='Sword'&&draft.level>=15&&combat.giftChoices?.spiritWeapon===item.name&&rolled!==1?Math.max(10,rolled):rolled;
       if(combat.aim)combat.aim=false;
       const crit=result.subclass==='Brute'&&draft.level>=20?18:result.subclass==='Brute'&&draft.className==='Fighter'||result.rs&&draft.level>=2&&combat.airborne?19:20;
       report('combatStatus',(die>=crit?'Critical hit • ':'')+`${item.name} attack ${die + attack.attack} (${die} ${signed(attack.attack)})`);
@@ -2535,7 +2613,10 @@ function ordinarySpells(draft, result, limits) {
    if(!draft.sealList)return [];
    const [c,list]=draft.sealList.split(':');return spellChoices(c,list,2).filter(x=>x.rank<=1)
   }
-  if(draft.className==='Researcher'&&result.subclass==='Witch'&&draft.level>=14)return archiveSpells.filter(([n,k,b])=>b&15&&k<=limits.maxSpell).map(([name,rank])=>({name,rank}));
+  if(draft.className==='Researcher'&&result.subclass==='Witch'&&draft.level>=14){
+ const union=new Map();for(const list of spellListColumns.slice(0,4))for(const e of spellChoices('Researcher',list,draft.level))if(e.rank<=limits.maxSpell)union.set(e.name,e);
+ return [...union.values()].sort((a,b)=>a.name.localeCompare(b.name))
+ }
  if(draft.className==='Hunter'){
  const source={Scamp:'Forest',Sellsword:'Spellsword',Shaman:'Spirit',Shifter:'Mask',Slayer:'Witch',Stalker:'Occultist',Sylvan:'Fairy'}[result.subclass];
  return [...spellChoices('Sage','Forest',2).filter(x=>!x.rank),...spellChoices('Hunter',source,draft.level).filter(x=>x.rank&&x.rank<=limits.maxSpell)]}
@@ -2634,6 +2715,215 @@ function spendGift(name,cost){
  if(sp>c.currentStamina)return report('castStatus','Insufficient points.');
  c.currentMagic-=mp;combat=updateCombat(c,combatLimits,'castWithStamina',sp);writeCombat();report('castStatus',spellLabel(name)+' · '+mp+' MP + '+sp+' SP')
 }
+const extraReq={'Blessed Curse':'Mystic Curse','Sharp Inspiration':'Inspired','Spark of Influence':'Inspired'};
+for(const [req,levels] of Object.entries({
+'Agonizing Blast':['','Agonizing Drain|Agonizing Tug|Agonizing Spear','Agonizing Chains','Agonizing Force|Agonizing Bomb'],
+'Blade of Sacrifice':['','Eldritch Armor|Bow of Sacrifice|Occult Smite','Eldritch Arms|Otherworldly Edge','Black Blade of Sacrifice'],
+'Chained Servant':['','Empowered Servant|Harnessed Vitality|Occult Guide','Alert Attendant'],
+'Codex Diabolica':['','','Shield of Ink','Scourge Diabolica'],
+'Mystic Curse':['','Conscious Curse|Cursed Phantom','Pinpoint Jinx',"Stairway to Misfortune|Darkness's Succor"],
+'Occult Emblem':['','Eldritch Bulwark|Improved Emblem','Permutation Emblem|Lexical Emblem','Emblem Ingress'],
+'Deku Forest':['Barkskin|Floran Unphasability','',"Flies' Embrace"],
+'Golden Goddess':['Holy Fire','Interminable Passion','Blessed Curse','Eyes of the Goddess'],
+'Great Calamity':['Feed the Calamity','Fiendish Resistance',"Fighter's Ferocity"],
+'Melodies of Hyrule':['Inspired','Expertise|Sharp Inspiration|Wonderbane','Spark of Influence','Infalible'],
+'Twilight Realm':['Old Magic Mind',"Night's Embrace|Midnight Eyes",'','Sacrosanct Shade']
+}))levels.forEach((line,i)=>{if(line)for(const n of line.split('|'))mutations.push([n,2+i*4,req])});
+const vNames='Demonic Blade|Demonic Claws|Demonic Growth|Demonic Mutation|Demonic Resistance|Demonic Shell|Demonic Spellcaster|Demonic Vitality|Diabolic Infusion|Diabolic Onslaught|Diabolic Size|Diabolic Talons|Diabolic Transmutation|Diabolic Vitae|Diabolic Warlock|Infernal Magic|Infernal Succor|Infernal Tenacity|Infernal Transfusion|Infernal Vicissitude|Arch-Demon’s Boon|Arch-Demon’s Hunger|Arch-Demon’s Immortality|Arch-Demon’s Magick'.split('|');
+const vRules=['Two trained weapons gain Dire.','Light claws • 1d6 slashing, CHA option.','Large size.','Shift 2 points between abilities.','Choose fire, lightning, force, necrotic or poison resistance.','Unarmored AC can use DEX + CON.','Cast up to rank 1.','Temporary HP from CON and CHA.','Spend a Fatebreaker die for elemental melee damage this turn.','Add proficiency to both attack and damage with your chosen weapons.','Huge size.','Magical claws with reach and improved attacks.','Raise caps by 2 and redistribute 2 and 1 points.','Temporary HP from level and CHA.','Cast up to rank 2.','Cast up to rank 3.','+1 AC.','Recover half maximum HP on transformation.','Immunity to chosen damage and bypass resistance.','Raise caps by 3 and redistribute 3 and 2 points.','Raise three scores by 1.','Bypass immunity and absorb chosen damage.','Reaction at zero HP • one minute in form, then stable at zero.','Cast at any rank.'];
+function vestiges(c,l,choose){
+ const vs=[],req=[4,0,2,1,3,7,6,14,5,13,8,12,19,18,17,15];
+ for(let i=0;l>=3&&i<Math.ceil(l/2);i++){
+ const opts=vNames.filter((n,j)=>!vs.includes(j)&&l>=(j<8?3:j<15?7:j<20?15:20)&&(j<8||vs.includes(req[j-8])));
+ const k='vest'+i,n=choose?choose(k,'Vestige '+(i+1),opts):c.giftChoices?.[k];
+ if(opts.includes(n))vs.push(vNames.indexOf(n))
+ }return vs
+}
+function endDemon(c){
+ if(c.formShield&&c.tempHP<=c.formShield)c.tempHP=0;
+ c.formShield=0;c.demonActive=false;c.lastStand=false
+}
+function blockedRank(k){
+ const l=+byId('level').value;
+ if(!combat.demonActive||combatLimits.subclass!=='Demon'||l<3)return false;
+ const v=vestiges(combat,l),max=v.includes(23)?9:v.includes(15)?3:v.includes(14)?2:v.includes(6)?1:0;
+ if(k>max){report('castStatus','Demon Form • '+(max?'maximum rank '+max:'cantrips only'));return true}return false
+}
+function pathPanel(){
+ const r=combatLimits,S=r.subclass,L=+byId('level').value,P=r.pb,c=updateCombat(combat,r),u={...c.pathUses},turn={...c.turnArts},box=byId('pathPowers'),g=c.giftChoices||{},[str,dex,con,int,wis,cha]=r.mods;
+ const open=box.children[0]?.open??true;box.replaceChildren();
+ const cls=byId('className').value;if(!['Sage','Scion','Researcher'].includes(cls))return;
+ const panel=document.createElement('details'),head=document.createElement('summary');head.textContent=(S||'Researcher')+' · class actions';panel.open=open;panel.append(head);
+ const row=(...x)=>panel.append(itemRow(...x)),tell=x=>report('castStatus',x);
+ function finish(x){c.pathUses=u;c.turnArts=turn;combat=c;draw();tell(x)}
+ function act(label,fn,flag='',cost=0){
+ const b=button(label,()=>{Object.assign(c,updateCombat(combat,r));if(flag&&c[flag]||c.currentMagic<cost)return;
+ const v=fn();if(!v)return;if(flag)c[flag]=true;c.currentMagic-=cost;finish(v)});
+ b.disabled=!!(flag&&c[flag]||c.currentMagic<cost);return b
+ }
+ function field(k,label,arr){
+ const a=document.createElement('label'),el=document.createElement(arr?'select':'input');a.textContent=label;
+ if(arr)options(el,arr.map(n=>[n,n]),'Choose…');
+ el.value=arr&&!arr.includes(g[k])?'':g[k]||'';el.maxLength=80;
+ el.onchange=()=>{combat.giftChoices={...combat.giftChoices,[k]:el.value};draw()};a.append(el);panel.append(a);return el.value
+ }
+ const bonus='bonusUsed',react='reactionUsed',action='actionUsed';
+ function limited(name,key,max,desc,flag,fn){
+ const left=Math.max(0,max-(u[key]||0));
+ row(name,desc+' • '+left+' / '+max+' per long rest',...left?[act('Use',()=>{u[key]=(u[key]||0)+1;return fn()},flag)]:[])
+ }
+ if(S==='Occultist'&&L>=10||S==='Lightning'&&L>=6){
+ const type=S==='Lightning'?'lightning':'psychic';
+ row('Resistance · '+type,'Enter the full damage here. Apply once instead of taking damage in Combat.',act('Take half',()=>{
+ const amount=Number(g.resistAmount);if(!Number.isInteger(amount)||amount<=0)return tell('Enter a positive damage amount.');
+ const dmg=Math.floor(amount/2);Object.assign(c,updateCombat(c,r,'damage',dmg));return 'Took '+dmg+' '+type+' damage'}));
+ field('resistAmount','Incoming '+type+' damage')
+ }
+ if(byId('className').value==='Researcher'&&L>=3){
+ row('Magic Recovery','After a short rest • once per long rest. Recover up to '+L+' MP.',...c.recoveryReady&&!u.recovery&&c.currentMagic<r.magic?[act('Recover',()=>{const n=Math.min(L,r.magic-c.currentMagic);c.currentMagic+=n;u.recovery=1;return '+'+n+' MP'})]:[])
+ }
+ if(S==='Occultist'){
+ if(L>=6)limited('Fabricated Fate','fate',P,'Reaction • add to a check or save before resolution, once per roll',react,()=>'+ '+dice(8)+' to your check or save');
+ if(L>=10)row('Enigmatic Mind','Psychic resistance. Creatures with lower INT need permission to read your thoughts.');
+ if(L>=18)row('Occult Provost','Use a one-action mutation or its spell as a bonus action. Resolve the mutation separately.',act('Spend bonus action',()=>'Use your mutation now.',bonus));
+ if(L>=20)row('Eldritch Mastery','Recover spent mutation uses below. While able to act, your focus items resist all damage and forced separation.')
+ }
+ if(cls==='Sage'&&S){
+ const time=S==='Time',lightning=S==='Lightning';
+ if(L>=2&&['Forest','Shadow'].includes(S)){
+ field('expert'+S,'Expertise · proficient skill',skillGroups.flat().filter(k=>r.skills[k]>0));
+ if(S==='Shadow')row('Disciple of Shadows','Add 60 ft of darkvision. Magical darkness does not block it.');
+ else{
+ field('woodland','In a forest, swamp or jungle',['Yes','No']);
+ row('Nimble Forester','Climb '+r.speed+' ft. Apply half of the falling damage entered in Combat Amount.',act('Break fall',()=>{
+ const n=Number(byId('combatAmount').value);if(!Number.isInteger(n)||n<1)return tell('Enter falling damage in Combat Amount.');
+ Object.assign(c,updateCombat(c,r,'damage',Math.floor(n/2)));return 'Fall • took '+Math.floor(n/2)+' damage'},react))
+ }}
+ if(L>=2&&S==='Earth'){
+ if(c.stance)row('Resonant Stance',c.stance+' rounds • tremorsense 60 ft, normal walking through difficult terrain, advantage against forced movement, prone and grapples. End on leaving earth or becoming incapacitated.',act('End stance',()=>{c.stance=0;return 'Stance ended'}));
+ else limited('Resonant Stance','stance',Math.max(1,wis),'Bonus action while touching earth, stone or sand.',bonus,()=>{c.stance=10;return 'Stance active'})
+ }
+ if(L>=2&&S==='Water'){
+ const selected=[];for(let i=0;i<3;i++){const v=field('deep'+i,'Lessons from the Deep '+(i+1),['Survival','Nature','Weaver’s tools','Navigator’s tools','Water vehicles'].filter(n=>!selected.includes(n)));if(v)selected.push(v)}
+ row('Lessons from the Deep','Breathe air and water. Communicate with swimming beasts, elementals and monstrosities.')
+ }
+ if(L>=2&&S==='Wind'){
+ row('Gale Step','Jump up to 20 ft in a line. Opportunity attacks against this jump have disadvantage.',...turn.gale?[]:[act('Spend 10 ft',()=>{if(c.movementUsed+10>r.speed)return tell('Insufficient movement.');c.movementUsed+=10;turn.gale=true;return 'Gale Step'})]);
+ row('Air Sense','Sense wind and magical influence. Advantage on the following checks.',...['Perception','Nature'].map((n,i)=>act(i?'Weather':'Sound or smell',()=>n+' • '+(rollD20('advantage',dice)+r.mods[i?3:4]+P*combatNumber(r.skills[n])))))
+ }
+ 
+ if(time&&L>=2)limited('Equalize Fate','equal',Math.max(1,wis),'Reaction • cancel advantage and disadvantage before a visible creature rolls within 60 ft',react,()=>'Roll one normal d20.');
+ if(time&&L>=10)row('Predictable Outcomes','Proficient skill rolls use at least 10. For other fully proficient checks, treat rolls below 10 as 10.');
+ if(lightning&&L>=2)row('Desert Warrior','Unarmored defense without shield. +10 ft in light or no armor. Tolerate extreme heat and cold.');
+ if(lightning&&L>=6)row('Ride the Lightning','Lightning resistance. Blessed targets also gain these benefits regardless of armor.',...r.lightOnly?['Dash','Disengage'].map(n=>act(n,()=>n+' • bonus action',bonus)):[]);
+ if(L>=5){
+ const max=L>=15?4:L>=9?3:2,left=Math.max(0,max-(c.uses?.Sage||0)),targets=c.banes||[];
+ field('sageTarget','Target name');
+ row('Bless or Bane',left+' / '+max+' per long rest • another creature within 5 ft. Bane requires a failed CHA save, DC '+(8+P+wis)+'.',...left?['Bless','Bane','Save passed'].map(n=>act(n,()=>{
+ const target=(g.sageTarget||'').trim();if(!target)return tell('Enter a target name first.');
+ if(n==='Save passed')return 'Bane resisted • no charge spent';
+ if(targets.some(t=>t.target===target&&t.n===n))return tell('Already applied.');
+ c.uses={...c.uses,Sage:(c.uses?.Sage||0)+1};c.banes=[...targets,{target,n,rounds:10}];return n+' • '+target},action)):[]);
+ targets.forEach((t,i)=>{
+ const end=()=>{c.banes=targets.filter((_,j)=>i!==j)},bane=t.n==='Bane',enhanced=bane&&L>=14&&(time||lightning);
+ row(t.target,t.n+' • '+(t.rounds||10)+' rounds • '+(bane?'−2':'+2')+' to one attack or save per turn.'+(enhanced?(time?' Dazed. Interrupt at end of target turn.':' Speed −15 ft and disadvantage on opportunity attacks.'):'')+(!bane&&lightning&&L>=6?' Lightning resistance and bonus Dash or Disengage.':''),
+ ...enhanced?[act(time?'Temporal Interrupt':'Stupefy',()=>{end();return time?'Bane ends • CHA DC '+(8+P+wis)+'. Failure freezes target until end of its next turn. Petrified, immune to damage and unaffected by outside effects.':'Bane ends • apply −10 to CON save.'},react)]:[],
+ act(bane?'Reaction −10':'Reaction +10',()=>{const changed=window.confirm(bane?'Did −10 cause the attack or check to fail?':'Did +10 cause the save to succeed?');if(changed)end();return (changed?'Effect ends. ':'Effect continues. ')+(!bane?'A successful death save restores 1 HP.':'')},react),act('End',()=>{end();return 'Effect ended'}))
+ });
+ if((time||lightning)&&L>=14)row(time?'Temporal Interrupt':'Stupefy','Choose a Bane target above to use this reaction. This ends that Bane.')
+ }
+ if((time||lightning)&&L>=18)row(time?'Prudent Aura':'Vigorous Aura','While conscious and able to act, you and chosen creatures within 30 ft are protected from '+(time?'surprise and unwanted time changes.':'paralysis and stun.'))
+ }
+  if(S==='Technomancer'&&L>=14)field('ready','Ready for Battle · initiative ability',['WIS','INT']);
+ if(S==='Dragon'){
+ const elements=['Acid','Cold','Fire','Lightning','Poison'],res=field('dragonRes','Draconic Fortitude · resistance',elements);
+ const shape=c.dragonRounds>0&&L>=20;
+ row('Draconic Fortitude','After damage leaves you at half HP or lower, spend a reaction and one hit die to heal.',...c.dragonWindow&&c.currentHP>0&&c.currentHP<=r.hp/2&&combatNumber(c.usedHD)<L?[act('Spend 1 HD',()=>{
+ const heal=Math.min(r.hp-c.currentHP,Math.max(0,dice(r.hitDie)+con));c.currentHP+=heal;c.usedHD=combatNumber(c.usedHD)+1;c.dragonWindow=false;return 'Draconic Fortitude • +'+heal+' HP'},react)]:[]);
+ if(L>=3){
+ if(c.wingRenew&&!turn.wings)row('Sustain wings','Start of turn • keep flying without spending a bonus action.',act('Continue · 1 MP',()=>{turn.wings=true;c.wingRenew=false;return 'Flight renewed'},'',1));
+ if(turn.wings||shape)row('Flying speed',(shape?80:r.speed)+' ft');
+ }
+ if(L>=5){
+ const element=L>=11?field('scale','Dragon Resilience · choose before entering form',elements):'';
+ row('Patron’s Form',c.patronForm?'Active'+(c.scale?' • '+c.scale+(res===c.scale?' immunity':' resistance'):''):'Change appearance and creature type as an action.',act(c.patronForm?'Revert':'Enter form',()=>{c.patronForm=!c.patronForm;c.scale=c.patronForm?element:'';return 'Patron’s Form '+(c.patronForm?'active':'ended')},action))
+ }
+ if(L>=7){
+ const cost=L>=15&&!turn.dragonShot?1:2;
+ row('Honed Strikes',L>=15?'Weak Point Fighter • advantage against a weak point. First called shot costs one less.':'Pay MP instead of stamina for a called shot.',...['MP','SP'].map(pool=>act('Called shot · '+cost+' '+pool,()=>{
+ if(pool==='SP'){if(c.currentStamina<cost)return tell('Insufficient stamina.');c.currentStamina-=cost}
+ turn.dragonShot=true;return 'Apply the called shot to your attack.'},'',pool==='MP'?cost:0)));
+ const type=field('fundamentum','Draconis Fundamentum · spell damage type',elements);
+ row('Draconis Fundamentum',(shape?elements.join(', '):type||'Choose a type')+' • ignore resistance and treat immunity as resistance. Once on your turn add CHA to one qualifying roll.',...!turn.fund&&(type||shape)?[act('Add '+signed(cha),()=>{turn.fund=true;return signed(cha)+' damage'})]:[])
+ }
+ if(shape)row('Dragon Form',c.dragonRounds+' rounds • Huge, 80 ft flight, resistance to all five elements. Use a one-action Scion spell as a bonus action.',act('Spell as bonus action',()=>'Cast the spell separately.',bonus),act('Roll claw damage',()=>'Slashing • '+(dice(6)+dice(6)+dice(6))+' plus STR, DEX or CHA'));
+ }
+ if(S==='Fairy'){
+ field('allyDie','Restful Recovery · willing target’s hit die',['d6','d8','d10','d12']);
+ field('allyCon','Target CON modifier');
+ const left=Math.max(1,cha)-(u.ally||0);
+ row('Restful Recovery',left+' uses left • touch a willing ally. They spend one hit die and apply the healing.',...left>0?[act('Roll healing',()=>{
+ if(!g.allyDie||!String(g.allyCon||'').trim()||!Number.isInteger(+g.allyCon))return tell('Choose the target die and enter CON.');
+ u.ally=(u.ally||0)+1;return 'Ally heals '+Math.max(0,dice(+g.allyDie.slice(1))+Number(g.allyCon)+P)+' HP'},action)]:[])
+ }
+if(S==='Technomancer'&&L>=10||['Sword','Demon','Dragon'].includes(S)&&L>=11){
+ const n=turn.pathAttack||0;
+ row(S==='Technomancer'?'War Magic':'Extra Attack',n+' / 2 used • one cantrip can replace an attack. Roll separately.',...n<2?['Attack',...turn.swap?[]:['Cantrip']].map(x=>act(x,()=>{
+ if(!n&&c.actionUsed)return tell('Action already spent.');c.actionUsed=true;turn.pathAttack=n+1;if(x==='Cantrip')turn.swap=true;return x+' • '+(n+1)+' of 2'})):[])
+ }
+ if(S==='Sword'){
+ field('spiritWeapon','Sword Spirit · equipped item',inventory.filter(x=>x.equipped).map(x=>x.name));
+ if(L>=7){
+ field('linked','Linked weapon or pair · one-hour ritual');
+ row('Greater Sword Spirit','Counts as magical. With the spirit weapon you may pay MP for a called shot.',act('Called shot · 2 MP',()=>'Maximize weapon dice on hit or apply weak point.', '',2));
+ row('Arcana Unleashed','Once on your turn • melee Scion spell or matching Ethereal Energy damage.',...turn.arcana?[]:[act('Add '+signed(cha),()=>{turn.arcana=true;return signed(cha)+' to one damage roll'})])
+ }
+ if(L>=15)row('Two Minds, One Blade','Equipped spirit attacks treat natural rolls of 2–9 as 10. A natural 1 still fails.');
+ if(L>=20){
+ const price=u.master?10:0,z=c.spirit;
+ if(!z)row('Master Sword Spirit','Action • linked construct acts after you for 10 rounds. Uses your statistics and copies of your gear.',act('Manifest · '+price+' MP',()=>{
+ u.master=1;c.spirit={hp:Math.floor(r.hp/2),mp:Math.floor(r.magic/2),rounds:10};return 'Sword Spirit manifested'},action,price));
+ else{
+ const a=()=>Math.max(1,Math.trunc(+byId('combatAmount').value||1));
+ row('Master Sword Spirit',z.hp+' HP • '+z.mp+' MP • '+z.rounds+' rounds. Damage and healing use Combat Amount. Use your cantrips or spells up to rank 2.',
+ act('Damage',()=>{z.hp=Math.max(0,z.hp-a());if(!z.hp)c.spirit=null;return z.hp+' HP left'}),
+ act('Heal',()=>{z.hp=Math.min(Math.floor(r.hp/2),z.hp+a());return z.hp+' HP'}),
+ ...[2,3].map((cost,i)=>act('Rank '+(i+1)+' · '+cost+' MP',()=>{if(z.mp<cost)return tell('Insufficient spirit MP.');z.mp-=cost;return z.mp+' spirit MP left'})),
+ act('End',()=>{c.spirit=null;return 'Spirit returned'}))
+ }
+ }
+ }
+ if(S==='Demon'&&L>=3){
+ const v=vestiges(c,L,field),has=i=>v.includes(i),dc=8+P+cha;
+ if(has(4))field('element','Demonic Resistance',['Fire','Lightning','Force','Necrotic','Poison']);
+ const fort=L>=7?field('fortify','Vestigial Fortitude · while in Patron’s Form',v.filter(j=>j<8).map(j=>vNames[j])):'';
+ if(L>=5)row('Patron’s Form',c.patronForm?'Active • '+(fort||'appearance only'):'Change appearance and creature type.',act(c.patronForm?'Revert':'Assume form',()=>{c.patronForm=!c.patronForm;return 'Patron form '+(c.patronForm?'on':'off')},action));
+ function transform(last=false){
+ c.demonActive=true;c.lastStand=last;if(L<20)c.formsSpent=(c.formsSpent||0)+1;
+ const hp=has(13)?L+cha:has(7)?con+cha:0;
+ if(hp>c.tempHP){c.tempHP=hp;c.formShield=hp}
+ if(has(17))c.currentHP=Math.min(r.hp,c.currentHP+Math.floor(r.hp/2));
+ return 'Demon Form • fiend'
+ }
+ if(!c.demonActive)row(L===20?'Demon Incarnate':'Demon Form',L===20?'Unlimited • indefinite.':'One hour • '+Math.max(0,2-(c.formsSpent||0))+' / 2 left. Recover one per short rest.',...L===20||!(c.formsSpent>=2)?[act('Transform',()=>transform(),bonus)]:[],...has(22)&&!c.currentHP?[act('Arch-Demon’s Immortality',()=>transform(true),react)]:[]);
+ else row('Demon Form · active',c.lastStand?'End after one minute at zero HP.':L===20?'Fiend • indefinite':'Fiend • one hour. Early exit requires CON DC '+dc+'.',
+ ...c.lastStand?[]:[act('Revert early',()=>{endDemon(c);if(L===20)return 'Demon Incarnate • automatic success';const n=dice(20)+r.saves[2];if(n<dc)c.conditions=[c.conditions,'Dazed'].filter(Boolean).join(', ');return 'CON '+n+' vs '+dc+(n<dc?' • Dazed for one minute':' • success')},bonus)],
+ ...L<20||c.lastStand?[act('Duration elapsed',()=>{if(c.lastStand){c.currentHP=0;c.stable=true}endDemon(c);return 'Form ended'})]:[]);
+ for(const j of v)row(vNames[j],(c.demonActive||c.patronForm&&fort===vNames[j]?'Active • ':'')+vRules[j]);
+ if(L>=7){
+ const size=L===20?12:L>=15?10:L>=11?8:6,left=P-(u.breaker||0);
+ row('Defy Fate',left+' / '+P+' d'+size+' • once on your turn, after an attack roll or check.',...left>0&&!turn.breaker?[act('Roll d'+size,()=>{turn.breaker=true;u.breaker=(u.breaker||0)+1;return 'Add '+dice(size)})]:[],
+ ...c.demonActive&&has(8)&&left>0&&!turn.infuse?[act('Diabolic Infusion',()=>{turn.infuse=true;u.breaker=(u.breaker||0)+1;return '+'+dice(size)+' '+(g.element||'elemental')+' melee damage this turn'})]:[])
+ }
+ if(L>=15){
+ const save=10+5*(u.will||0);
+ row('Lingering Will','At zero HP without instant death • CON DC '+save+'.',...!c.currentHP&&!c.willRolled?['Normal','Radiant'].map((n,i)=>act(n,()=>{
+ c.willRolled=true;u.will=(u.will||0)+1;const result=rollD20(i?'disadvantage':'normal',dice)+r.saves[2];if(result>=save){c.currentHP=1;c.deathFailure=c.deathSuccess=0}return 'CON '+result+' vs '+save+(result>=save?' • 1 HP':' • failed')})):[])
+ }
+ }
+ if(panel.children.length>1)box.append(panel)
+}
+
 function garoCast(name,limits){const counts=combat.garoCounts||{},used=counts[name]||0;
  if(used>=2||used&&Object.values(counts).filter(n=>n===2).length>=limits.casts)return report('castStatus','Rest before repeating this spell.');
  combat.garoCounts={...counts,[name]:used+1};combat.garoUsed=(+combat.garoUsed||0)+1;
@@ -2653,12 +2943,17 @@ function bonusMagic(d,r,legal){
  const {stat=r.casting,lvl=rank(n),pool='MP',cost=0,uses=0,reset='long',note='',key=src,lock=false}=opts;
  const bonus=Number.isInteger(stat)?P+r.mods[stat]:null,used=()=>combatNumber(combat.giftUses?.[reset]?.[key]),label=spellLabel(n),price=cost?cost+' '+pool:'Free';
  const details=[src,lvl?'Rank '+lvl:'Cantrip',bonus!==null&&abilities[stat]+' • DC '+(8+bonus)+' • attack '+signed(bonus),uses&&Math.max(0,uses-used())+' / '+uses+' per '+reset+' rest',note].filter(Boolean).join(' · ');
- function pay(sp){
+ function pay(sp){if(blockedRank(lvl))return;
  let c=updateCombat(combat,combatLimits);
  const msg=x=>report('castStatus',x),hd=pool==='HD'?cost:0,mp=pool==='MP'?cost-sp:0;
  if(uses&&used()>=uses)return msg(src+' needs a '+reset+' rest.');
  if(lock&&c.high?.[lvl])return msg('Rank '+lvl+' already used.');
  if(c.currentMagic<mp||c.currentStamina<sp||combatNumber(c.usedHD)+hd>L)return msg('Insufficient resources for '+label+'.');
+ if(src==='Miracle'||src==='Sacrifice'){if(c.actionUsed)return msg('Action already spent.');c.actionUsed=true}
+ if(src==='Spell Surge'){
+ if(c.bonusUsed)return msg('Bonus action already spent.');
+ c.bonusUsed=true
+ }
  if(uses)c.giftUses={...c.giftUses,[reset]:{...c.giftUses?.[reset],[key]:used()+1}};
  if(lock)c.high={...c.high,[lvl]:true};
  c.currentMagic-=mp;
@@ -2673,12 +2968,29 @@ function bonusMagic(d,r,legal){
  for(const a of actions)a.disabled=!!(uses&&used()>=uses);
  box.append(describe(itemRow(label,details,...actions),label))
  }
+ const fullCaster=['Researcher','Sage','Scion'].includes(C),notes=byId('casterNotes');
+ byId('casterBook').hidden=!fullCaster;notes.replaceChildren();
+ if(fullCaster){
+ const intro=document.createElement('p');intro.className='small';intro.textContent='Use the controls below this list for special casts. Record situational effects and DM rulings here. Entries marked unresolved need the subclass rules.';notes.append(intro);
+ r.features.forEach((feature,i)=>{
+ if(/^(Spell progression|Class progression|Ability Score Improvement ·)/.test(feature))return;
+ const key=[C,S,i+1].join('|'),note=document.createElement('input');
+ note.type='text';note.placeholder='Target, effect or ruling';note.setAttribute('aria-label','Level '+(i+1)+' feature notes');note.value=combat.casterNotes?.[key]||'';
+ note.onchange=()=>{combat.casterNotes={...combat.casterNotes,[key]:note.value.slice(0,400)};writeCombat()};
+ notes.append(itemRow('Level '+(i+1)+' · '+(S||C)+(/School feature|Scion Patron feature|Sage Domain feature/.test(feature)?' · unresolved':''),feature,note))
+ })}
+ if(C==='Researcher'&&L>=3){
+ if(combat.giftChoices?.study&&!studySkills.includes(combat.giftChoices.study))box.append(itemRow('Review Studied Skill',combat.giftChoices.study+' was offered in a previous preview. Choose a current skill below.'));
+ pick('study','Studied Skill · proficiency or expertise',studySkills);
+ }
  if(has('Theologian')){
  grant('Theologian','thaumaturgy',{stat:null});grant('Theologian','detect evil and good',{uses:1,stat:null});
  grant('Theologian · paid','detect evil and good',{stat:null,cost:2})
  }
  if(has('Whirling Blade'))grant('Whirling Blade','spin attack',{lvl:r.attacks,cost:3,stat:null});
- if(C==='Sage'){
+ if(C==='Sage'&&S){
+ if(L>=19)box.append(itemRow('Immortal Body','Immune to disease. No aging, hunger or thirst.'));
+ else if(L>=7)box.append(itemRow('Divine Body','Advantage against disease, hunger or thirst.',button('Roll CON save',()=>report('castStatus','Divine Body • '+(rollD20('advantage',dice)+r.saves[2])))));
  if(L>=3)for(const n of ['inflict wounds','cure wounds'])grant('Sacrifice',n,{cost:2,pool:'HD',note:(L-combatNumber(combat.usedHD))+' hit dice left'});
  if(L>=20)grant('Miracle','wish',{uses:1});
  if(L>=2&&['Fire','Forest'].includes(S)){
@@ -2686,10 +2998,31 @@ function bonusMagic(d,r,legal){
  const opts=spellChoices(C,S,L).filter(x=>!x.rank&&x.name!=='druidcraft'&&(!fire||/blazing slash|bounding flame|create bonfire|elemental edge|ember strike|emberbolt|fiery disengage|fire bolt|firebrand|flame shot|flare counter|green-flame blade|produce flame/.test(x.name))).map(x=>x.name);
  grant(src,pick(src,src,opts),{note:fire?'Once per turn add WIS to a damage roll if not already included.':''})
  }}
- if(C==='Researcher'){
- if(L>=7)grant('Magic Sense','detect magic');
+ if(C==='Researcher'&&S){
+ if(L>=7){
+ grant('Magic Sense','detect magic');
+ box.append(itemRow('Notice magic','Advantage when looking for magical effects.',...['Investigation','Perception'].map((n,i)=>button(n,()=>report('castStatus',n+' • '+(rollD20('advantage',dice)+r.mods[i?4:3]+P*combatNumber(r.skills[n])))))))
+ }
+ if(L>=17)box.append(itemRow('Spell Resistance','Advantage on saves against spells. Apply resistance manually if the spell offers no save.',...abilities.map((a,i)=>button(a,()=>report('castStatus',a+' spell save • '+(rollD20('advantage',dice)+r.saves[i]))))));
+ if(S==='Witch'){
+ const old=['varied1','varied2','varied3'].map(k=>combat.giftChoices?.[k]).filter(n=>n&&!known.includes(n));
+ if(old.length)box.append(itemRow('Review previous bonus choices',old.join(', ')+' • Former slots are inactive. Starting at level 14, select eligible replacements in Class within the normal spell limit.'));
+ if(L>=14)box.append(itemRow('Varied Learning','Choose new or replacement spells from all four Researcher schools in Class. Normal capacity and MP costs apply.'));
+ if(L>=10)box.append(itemRow('Syrup’s Medicine','Age one year for each decade that passes.'));
+ if(L>=20)box.append(itemRow('Masterful Learning','Advantage on Arcana and History. Recall any text you have read.'));
+ if(L>=6){
+ const broom='Flying Broom',fly=L>=18?'Hover at 50 ft without concentration or fly at 100 ft while concentrating with your focus.':'Fly at 50 ft while concentrating with your focus. Start or stop during movement.';
+ const first=pick('focus1',L>=10?'Multitasking · first spell or Flying Broom':'Concentration · spell or Flying Broom',[broom,...known]);
+ const cap=L>=18||first===broom&&L>=14?6:3;
+ const second=L>=10&&first&&(first===broom||rank(first)<=cap)?pick('focus2','Second concentration · confirm spell tag, rank ≤ '+cap,known.filter(n=>n!==first&&rank(n)<=cap)):'';
+ const mode=second?'disadvantage':L>=18&&first!==broom?'advantage':'normal';
+ const end=()=>{combat.giftChoices={...combat.giftChoices,focus1:'',focus2:''};draw()};
+ box.append(itemRow(L>=18?'Witch’s Flight':broom,fly+(first===broom?' • Broom active':'')));
+ if(first)box.append(itemRow(second?'Multitasking':'Concentration','Track after casting. One CON save • '+mode+'. Failure ends all tracked concentration.',button('Roll save',()=>report('castStatus','Concentration • '+(rollD20(mode,dice)+r.saves[2]))),button('End concentration',end)));
+ }
+ }
  if(S==='Wizzrobe'&&L>=6)grant('Wizzwarp','misty step',{cost:1});
- if(L>=5)for(const n of known.filter(n=>rank(n)===0))grant('Spell Surge',n,{cost:2,note:'Bonus action • one-action cantrips only'});
+ if(L>=5)for(const n of known.filter(n=>rank(n)===0&&archiveSpells.some(([name,k,b])=>name===n&&(b&(S==='Witch'&&L>=14?15:1<<spellListColumns.indexOf(S))))))grant('Spell Surge',n,{cost:2,note:'Bonus action • one-action cantrips only'});
  if(S==='Witch'&&L>=20){const n=pick('master','Masterful Learning · any class',names);grant('Masterful Learning',n,{cost:costs[rank(n)],lock:rank(n)>=6})}
  }
  if(C==='Hunter'&&L>=6)grant('Nature’s Guide','find familiar',{stat:null,note:'Ritual • no materials. Choose a fairy of life or navigation.'+(L>=10?' Twin Guides • summon both over two hours.':'')});
@@ -2714,32 +3047,45 @@ function bonusMagic(d,r,legal){
  const a=pick('art'+i,'Mystic Art '+i+' · if spell-based',Object.keys(arts).filter(x=>!taken.includes(x)));if(!a)continue;taken.push(a);
  for(const [n,cost] of arts[a])grant(a,n,{stat:4,pool:'SP',cost,uses:a==='Blinding Flash'&&!cost?1:0,note:a==='Mobility'?'Also cast Longstrider on the same target.':a==='Enhance Dexterity'&&!cost?'Cat’s Grace only':a==='Blinding Flash'&&cost?'Refresh and recast':'Action • no verbal or material components'})
  }}
- if(C==='Scion'){
- if(S==='Mask')grant('Masquerade','alter self',{cost:1,note:'While wearing your mask'});
+ if(C==='Scion'&&S){
+ if(L>=18)pick('reflex','Willful Reflex · saving throw proficiency',['DEX','WIS']);
+ if(L>=9)box.append(itemRow('Immutable','Ignore magic restricted to a creature type. You may refuse magical changes to your form. Resolve with the DM.'));
+ if(S==='Dragon'){
+ if(L>=3&&!combat.turnArts?.wings)power('Dragon Wings','Bonus action • fly '+r.speed+' ft until your next turn.',1)
+ }
+  if(S==='Mask')grant('Masquerade','alter self',{cost:1,note:'While wearing your mask'});
  if(S==='Poe')grant('Soul Drinker','capture soul',{cost:2});
  if(S==='Sword'&&L>=3&&pick('blade','Blade Art · if learned',['Ethereal Strike']))grant('Ethereal Strike','skyward strike',{cost:1,note:'Bonus action while wielding Sword Spirit • use Ethereal Energy damage type.'});
  if(L>=20&&S)for(const n of ['plane shift','antimagic field',({Dragon:'illusory dragon',Fairy:'regenerate',Mask:'animal shapes',Sword:'arcane scabbard',Poe:'finger of death',Demon:'reality break'})[S]])grant('Patron’s Champion',n,{uses:1});
  for(const [patron,min,title,max] of [['Fairy',15,'Fairy Magic',r.maxSpell],['Poe',15,'Nether Knowledge',r.maxSpell],['Fairy',20,'Fairy’s Wish',8]])if(S===patron&&L>=min)grant(title,pick(title,title+' · confirm one-action casting time',names.filter(n=>rank(n)<=max)),{uses:1})
  }
- const occult=S==='Occultist',dab=r.feats.filter(x=>x.name==='Occult Dabbler');
- if(occult||dab.length){
+ const demon=S==='Demon'&&L>=3,occult=S==='Occultist',dab=r.feats.filter(x=>x.name==='Occult Dabbler');
+ if(occult||demon||dab.length){
  const subjects={'Deku Forest':'poison spray','Great Calamity':'death bolt','Twilight Realm':'twilight blast','Golden Goddess':'sacred flame','Melodies of Hyrule':'homing needles'};
- const subject=occult||dab.length>1?pick('subject','Occult subject',Object.keys(subjects)):'';
- const chosen=[],count=occult?[0,0,2,2,2,2,3,3,3,3,5,5,5,5,7,7,7,7,9,9,10][L]:0;
- const opts=()=>mutations.filter(([name,min,req])=>!chosen.includes(name)&&(!min||(occult&&L>=min||dab.length>1&&min===2)&&(subject===req||chosen.includes(req))));
+ const subject=demon?'Great Calamity':occult||dab.length>1?pick('subject','Occult subject',Object.keys(subjects)):'';
+ const second=occult&&L>=14&&subject?pick('subject2','Mutation Savant · second field',Object.keys(subjects).filter(x=>x!==subject)):'';
+ const chosen=[],count=demon?(L>=11?3:1):occult?[0,0,2,2,2,2,3,3,3,3,5,5,5,5,7,7,7,7,9,9,10][L]:0;
+ const opts=()=>mutations.filter(([name,min,req])=>!chosen.includes(name)&&(!min||((occult||demon)&&L>=min||dab.length>1&&min===2)&&(subject===req||second===req||chosen.includes(req))&&(!demon||L>=11||req==='Great Calamity')&&(!extraReq[name]||chosen.includes(extraReq[name]))));
  for(const {pick:p} of dab)if(opts().some(x=>x[0]===p.focus))chosen.push(p.focus);
  for(let i=1;i<=count;i++){
- const m=pick('mutation'+i,'Mutation '+i+' · spell grants and focuses',opts().map(x=>x[0]));if(m)chosen.push(m)
+ const m=pick((demon?'demonMutation':'mutation')+i,'Mutation '+i+' · spell grants and focuses',opts().map(x=>x[0]));if(m)chosen.push(m)
  }
  for(const {pick:p} of dab)if(!chosen.includes(p.focus)&&opts().some(x=>x[0]===p.focus))chosen.push(p.focus);
  for(const {pick:p} of dab)if(!chosen.includes(p.focus))box.append(itemRow(p.focus,'Inactive • check subject or prerequisite.'));
+ if(occult&&L>=20)for(const key of chosen){
+ const reset=key==='Divine Gaze'?'short':'long',used=combatNumber(combat.giftUses?.[reset]?.[key]);
+ if(used)box.append(itemRow('Eldritch Mastery · '+key,used+' spent',button('Recover one · 2 MP',()=>{
+ if(combat.currentMagic<2||!combat.giftUses?.[reset]?.[key])return report('castStatus','Requires 2 MP and a spent use.');
+ combat.currentMagic-=2;combat.giftUses[reset][key]--;draw();report('castStatus','Recovered '+key)
+ })))
+ }
  for(const src of chosen){
- const [,min,req,spells,lvl,max,note]=mutations.find(x=>x[0]===src),stat=dab.some(x=>x.pick.focus===src)?r.casting??3:3;
+ const [,min,req,spells,lvl,max,note]=mutations.find(x=>x[0]===src),stat=demon?5:dab.some(x=>x.pick.focus===src)?r.casting??3:3;
  if(spells)for(const n of spells.split('|'))grant(src,n,{stat,lvl:lvl??rank(n),uses:max??P,note,reset:src==='Divine Gaze'?'short':'long'});
  if(src==='Pop-up musician'){grant(src,'bardcraft',{stat});grant(src+' · paid','notes of lesser death',{stat,cost:2})}
  if(src==='Chained Servant')grant(src,'find familiar',{stat,note:'Ritual • hold the harness, no material components.'});
  if(src==='Mystic Curse'&&r.mods[stat]>0)grant(src,'hex, variant',{stat,uses:r.mods[stat],note:'Wear the headdress.'});
- if(src==='Agonizing Blast')grant(src,pick('blast',src,['eldritch blast',subjects[subject]].filter(Boolean)),{stat,note:'Hold focus • add casting modifier to damage.'});
+ if(src==='Agonizing Blast')grant(src,pick('blast',src,['eldritch blast',subjects[subject],subjects[second]].filter(Boolean)),{stat,note:'Hold focus • add casting modifier to damage.'});
  if(['Codex Diabolica','Compendium Diabolica'].includes(src)){
  const ritual=src.startsWith('Compendium'),taken=[];
  for(let i=1;i<=(ritual?2:3);i++){
@@ -2764,16 +3110,23 @@ function bonusMagic(d,r,legal){
  const used=combatNumber(combat.powers?.[title]),price=kind==='first'&&!used?0:kind==='rise'?1+used:amount;
  const b=button('Use · '+(price?price+' MP':'Free'),()=>{
  const c=updateCombat(combat,r),mp=Math.min(price,c.currentMagic),sp=price-mp;
+ const group=title.split(' · ')[0],once=['Time Tamper','Electrified Strikes','Smiting Attack'].includes(group);
+ const flag=description.startsWith('Bonus action')?'bonusUsed':description.startsWith('Reaction')?'reactionUsed':description.startsWith('Action •')?'actionUsed':null;
+ if(once&&c.turnArts?.[group])return report('castStatus',group+' already used this turn.');
+ if(flag&&c[flag])return report('castStatus','Already spent this turn • '+description.split(' • ')[0]);
  if(sp>c.currentStamina)return report('castStatus','Insufficient points.');
  if(kind==='rise'&&c.currentHP>0)return report('castStatus','Immortal Soul requires 0 HP.');
  if(kind==='rise'){c.currentHP=1;c.deathFailure=c.deathSuccess=0}
+ if(title==='Dragon Wings'){c.wingRenew=false;c.turnArts={...c.turnArts,wings:true}}
+ if(title==='Dragon Form')c.dragonRounds=10; if(once)c.turnArts={...c.turnArts,[group]:1};
+ if(flag)c[flag]=true;
  c.currentMagic-=mp;c.powers={...c.powers,[title]:used+1};
  combat=updateCombat(c,r,'castWithStamina',sp);draw();
- report('castStatus',title+' • '+mp+' MP + '+sp+' SP'+(title.startsWith('Time Tamper')?' • ±'+dice(4):title.startsWith('Oathsworn Smite')?' • '+Array.from({length:parseInt(title.split(' · ')[1])},()=>dice(8)).reduce((a,b)=>a+b,0)+' '+r.smite+' damage':''))
+ report('castStatus',title+' • '+mp+' MP + '+sp+' SP'+(title.startsWith('Time Tamper')?' • ±'+dice(4):group==='Electrified Strikes'?' • '+Array.from({length:price},()=>dice(4)).reduce((a,b)=>a+b,0)+' lightning':group==='Smiting Attack'?' • '+r.mods[5]+' radiant':title.startsWith('Oathsworn Smite')?' • '+Array.from({length:parseInt(title.split(' · ')[1])},()=>dice(8)).reduce((a,b)=>a+b,0)+' '+r.smite+' damage':''))
  });
  box.append(itemRow(title,description+(r.stamina?' • SP covers missing MP.':''),b))
  }
- if(C==='Sage'){
+ if(C==='Sage'&&S){
  for(const [domain,lvl,title,cost,note,kind] of [
  ['Time',6,'Time Tamper',2,'Once per turn • ±1d4 to an attack, check or save. Reaction for another creature.'],
  ['Time',6,'Time Tamper · Blessing or Bane',1,'Discount for a creature under your Blessing or Bane. Shares the once-per-turn limit.'],
@@ -2794,16 +3147,16 @@ function bonusMagic(d,r,legal){
  if(L===20)power(({Champion:'Living Legend',Knight:'Grand Commander',Conqueror:'Invincible Conqueror',Druidic:'Elder Champion',Zealot:'Smite of the Grace-Given',Forsworn:'Dread Lord'})[S],'First use free each long rest.',7,'first')
  }
  if(C==='Scion'&&S){
- if(L>=2)power('Spell Versatility','Bonus action after using your action for a Scion spell.',L>=14?0:1);
+ if(L>=2)power('Spell Versatility',L>=14?'Bonus action • after a Scion spell action, Attack, Dash, Disengage or Dodge.':'Bonus action • after a Scion spell action, strike once, Dash or Disengage.',L>=14?0:1);
  if(L>=6)power('Spell Resilience','Reaction • substitute CHA for a spell save.',2);
  if(S==='Fairy'&&L>=3)power('Smiting Attack','Once per turn • add CHA modifier as radiant damage on a hit.',1);
  if(S==='Mask'&&L>=3)power('Bewitching Gaze','Bonus action • inflict misfortune.',1);
  if(S==='Mask'&&L>=7){power('Expert Shapechanger','Assume a chosen beast form.',6);power('Shifter’s Craft','Double transmutation duration of at least 1 minute, maximum 24 hours.',1)}
  if(S==='Mask'&&L>=15)power('Master Shapechanger','Assume a chosen aberration or monstrosity form.',9);
- if(L===20&&['Dragon','Mask','Sword'].includes(S))power(({Dragon:'Dragon Form',Mask:'Fierce Deity',Sword:'Master Sword Spirit'})[S],'First use free each long rest.',10,'first')
+ if(L===20&&(S==='Mask'||S==='Dragon'&&!combat.dragonRounds))power(({Dragon:'Dragon Form',Mask:'Fierce Deity',Sword:'Master Sword Spirit'})[S],'First use free each long rest.',10,'first')
  }
  if(S==='Witch'){
- grant('Ritual Adept',pick('witchritual','Ritual Adept · confirm Witch ritual tag',spellChoices('Researcher','Witch',L).filter(e=>e.rank).map(e=>e.name)),{uses:P,note:'Ritual only'});
+ grant('Ritual Adept',pick('witchritual','Ritual Adept · confirm Witch ritual tag',archiveSpells.filter(([n,k,b])=>k>0&&(b&4)).map(([name])=>({name})).map(e=>e.name)),{uses:P,note:'Ritual only'});
  if(L>=20)power('Masterful Learning · empower','Advantage on first spell attack and disadvantage on first saves against a Witch spell.',1)
  }
  if(S==='Garo'&&L>=17){
@@ -2875,7 +3228,7 @@ function renderSpells(draft, result, summary) {
  options(pick,items.map(x=>[spellLabel(x.name),x.name]),'Patron’s Boon · rank '+rank);
  pick.onchange=()=>{combat.boonPick=pick.value;info.replaceChildren();if(pick.value)info.append(spellRow(spellLabel(pick.value),'Patron’s Boon',button('Cast · '+cost+' MP',()=>{
  const state=updateCombat(combat,result);
- if((state.boons||0)>=limit||rank===6&&state.high?.[6])return report('castStatus','Long rest required.');
+ if(blockedRank(rank))return;if((state.boons||0)>=limit||rank===6&&state.high?.[6])return report('castStatus','Long rest required.');
  if(state.currentMagic<cost)return report('castStatus','Insufficient magic.');
  state.currentMagic-=cost;state.boons=(state.boons||0)+1;if(rank===6)state.high={...state.high,6:true};combat=state;draw();report('castStatus','Patron’s Boon · '+spellLabel(pick.value))})))};
  if(items.some(x=>x.name===combat.boonPick)){pick.value=combat.boonPick;pick.onchange()}grants.append('Patron’s Boon · '+Math.max(0,limit-(combat.boons||0))+' uses left',pick,info)}
@@ -2894,7 +3247,7 @@ function renderSpells(draft, result, summary) {
     }
     const costs=[0,2,3,5,6,7,9,10,11,12];
     let castRank=spell.rank,cost=costs[castRank];
-    const cast = resource => {
+    const cast = resource => {if(blockedRank(castRank))return;
       if(castRank>=6&&combat.high?.[castRank])return report('castStatus','Rank '+castRank+' is spent until a long rest.');
       const state = updateCombat(combat,result);
       const pool = resource === 'magic' ? 'currentMagic' : 'currentStamina';
@@ -2912,7 +3265,7 @@ function renderSpells(draft, result, summary) {
     if (cost && result.stamina > 0) buttons.push(button(`Cast · ${cost} SP`,() => cast('stamina')));
     if(cost&&!result.magic&&result.stamina)buttons[0].hidden=true;
     if(cost&&result.stamina&&result.magic)buttons.push(button('MP then SP',()=>{
- const c=updateCombat(combat,result),mp=Math.min(c.currentMagic,cost),sp=cost-mp;
+ if(blockedRank(castRank))return;const c=updateCombat(combat,result),mp=Math.min(c.currentMagic,cost),sp=cost-mp;
  if(sp>c.currentStamina||castRank>=6&&c.high?.[castRank])return report('castStatus','Insufficient points or rank already spent.');
  if(castRank>=6)c.high={...c.high,[castRank]:true};
  c.currentMagic-=mp;combat=updateCombat(c,result,'castWithStamina',sp);writeCombat();report('castStatus',spell.name+' · '+mp+' MP + '+sp+' SP')
@@ -3008,14 +3361,14 @@ function featPanel(r){
  if(name==='Sheikah Yogi')spellBox.append(spellRow('Sheikah Meditation','Sheikah Yogi · rank 4 · self · WIS',button('Cast for free',()=>logEvent('Sheikah Meditation · self'))));
  if(name==='Advanced Spellcaster'){
  const a=abilities.indexOf(pick.caster),b=r.pb+r.mods[a];
- spellBox.append(spellRow(spellLabel(pick.focus),'Advanced Spellcaster · '+pick.caster+' · DC '+(8+b)+' • attack '+signed(b),button('Cast · 3 MP'+(r.stamina?' / SP':''),()=>spendGift(pick.focus,3))))
+ spellBox.append(spellRow(spellLabel(pick.focus),'Advanced Spellcaster · '+pick.caster+' · DC '+(8+b)+' • attack '+signed(b),button('Cast · 3 MP'+(r.stamina?' / SP':''),()=>{if(!blockedRank(2))spendGift(pick.focus,3)})))
  }
  if(name==='Spellcasting Apprentice'||name==='Neophyte'){
  const i=r.has('Advanced Spellcaster')?abilities.indexOf(r.feats.find(x=>x.name==='Advanced Spellcaster').pick.caster):name==='Neophyte'?5:pick.school.startsWith('Sage')?4:3;
  for(const k of [0,1,2]){
  const title=spellLabel(pick['learn'+k]);
  spellBox.append(spellRow(title,name+' · '+abilities[i]+' · DC '+(8+r.pb+r.mods[i])+' · attack '+signed(r.pb+r.mods[i]),button(k===2?'Cast · 2 MP'+(r.stamina?' / SP':''):'Cast cantrip',()=>{
- spendGift(title,k===2?2:0)
+ if(!blockedRank(k===2?1:0))spendGift(title,k===2?2:0)
  })))
  }}
  }
@@ -3111,7 +3464,7 @@ function heritageView(d,r,build=false){
  const bonus=stat!=null&&Number.isFinite(r.mods[stat])?r.mods[stat]+r.pb:null;
  const used=combatNumber(combat.innateUsed?.[reset]?.[key]),left=Math.max(0,max-used);
  const detail=[spell&&label,bonus!=null&&abilities[stat]+' • DC '+(8+bonus)+' • attack '+signed(bonus),info,max?left+' of '+limit:limit].filter(Boolean).join(' · ');
- const act=(sp=0)=>{
+ const act=(sp=0)=>{if(spell&&blockedRank(rank))return;
  let c=updateCombat(combat,combatLimits),count=combatNumber(c.innateUsed?.[reset]?.[key]);
  if(max&&count>=max||sp>c.currentStamina||cost-sp>c.currentMagic)return report('heritageStatus','No uses or insufficient points remaining.');
  if(max)c.innateUsed={...c.innateUsed,[reset]:{...c.innateUsed?.[reset],[key]:count+1}};
@@ -3281,7 +3634,7 @@ for (const operation of ['damage','heal','castWithStamina','shortRest','longRest
     if(operation==='damage'&&combatLimits.has('Hearty')&&!combat.heartyUsed&&pre.currentHP>0&&!combat.currentHP&&amount-pre.tempHP<pre.currentHP+combatLimits.hp){combat.currentHP=1;combat.heartyUsed=true;logEvent('Hearty · 1 HP remaining until healed')}
     if(operation==='damage'&&!combat.currentHP)byId('health').open=true;
     if (operation === 'shortRest' || operation === 'longRest') combat.garoUsed = false;
-    writeCombat();
+    if(operation==='nextTurn')draw();else writeCombat();
     report('combatStatus',{
       damage: `${amount} damage applied. ${combat.currentHP} HP remaining.`,
       heal: `${combat.currentHP} HP after healing.`,
@@ -3307,7 +3660,7 @@ for (const [button, field, ability] of [['rollInitiative','initiative','Wisdom']
   byId(button).addEventListener('click', () => {
     const modifier = combatLimits[field];
     if (!Number.isFinite(modifier)) return;
-    const die = combatLimits.agile?rollD20("advantage",dice):1 + Math.floor(Math.random() * 20);
+    const die = combatLimits.agile||combatLimits.subclass==='Forest'&&+byId('level').value>=2&&combat.giftChoices?.woodland==='Yes'?rollD20("advantage",dice):1 + Math.floor(Math.random() * 20);
     combat.initiativeRoll = `${die + modifier} (${die} ${signed(modifier)} initiative)`;
     report('combatStatus',`Initiative ${combat.initiativeRoll}`);
     byId('initiativeResult').textContent = combat.initiativeRoll;
