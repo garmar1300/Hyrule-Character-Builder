@@ -7,7 +7,7 @@ permissions:
   contents: write
 jobs:
   publish:
-    if: github.event.before == '39bf59952b33fb580e09c36dde97a759fb9dd5fd' && github.repository == 'garmar1300/Hyrule-Character-Builder'
+    if: github.event.before == 'ec28d2ebf1d1b0d7af9d0c3268efb9bd00dd0461' && github.repository == 'garmar1300/Hyrule-Character-Builder'
     runs-on: ubuntu-latest
     steps:
       - name: Verify approved files and publish only v1.0.0
@@ -17,7 +17,7 @@ jobs:
         run: |
           set -eu
           for file in Hyrule.html Hyrule-Updater-Windows.zip; do
-            gh api "repos/$GH_REPO/contents/$file?ref=39bf59952b33fb580e09c36dde97a759fb9dd5fd" -H 'Accept: application/vnd.github.raw+json' > "$file"
+            curl -fsSL --retry 3 "https://raw.githubusercontent.com/$GH_REPO/39bf59952b33fb580e09c36dde97a759fb9dd5fd/$file" -o "$file"
           done
           echo '8c1db028997202841fb3d198bc5e6254b69c143ca1b4b174b93b35d87e466552  Hyrule.html' | sha256sum -c -
           echo '58d1bde0bf8ea4cf9a4b4a5d06742bc82286012ebdbe5c094435fc017338b9bb  Hyrule-Updater-Windows.zip' | sha256sum -c -
