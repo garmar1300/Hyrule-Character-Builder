@@ -1,0 +1,58 @@
+name: Publish Hyrule 5E v2.0.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v2-0-0.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'garmar1300/Hyrule-Character-Builder' && github.event.before == 'c54dd3fe345242f5db4c0bee61d4361b8d2c44c7'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      TARGET: c54dd3fe345242f5db4c0bee61d4361b8d2c44c7
+      GH_REPO: garmar1300/Hyrule-Character-Builder
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c54dd3fe345242f5db4c0bee61d4361b8d2c44c7
+          persist-credentials: false
+      - name: Test and build the single Windows executable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $actual = (Get-FileHash Hyrule.html -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne 'a6bff31ae695d96db2696ac38250d102becf62f6cf4c7c69c09385165ca9487e') { throw "Unexpected app checksum" }
+          node tests/ability-scores.cjs
+          if ($LASTEXITCODE) { throw 'Ability tests failed' }
+          node windows/build.cjs
+          if ($LASTEXITCODE) { throw 'Build or extraction failed' }
+      - name: Publish the tested release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sha = (Get-FileHash out/Hyrule5E.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $body = @'
+          **[Download Hyrule5E.exe for Windows x64](https://github.com/garmar1300/Hyrule-Character-Builder/releases/download/v2.0.0/Hyrule5E.exe)**
+          
+          Hyrule 5E now includes the character creator, player sheets, encounter tracker, Live Party, Atlas 4.4 and the NPC Index. Explore all four dungeons or jump between seven regions and their residents. The index includes 205 NPCs and five player miniatures. The reference views contain DM material and campaign spoilers.
+          
+          **New installation or launcher replacement**  
+          Save the single unsigned EXE and run it. No ZIP extraction is needed. The app opens in a browser window and stores about 300 MB of offline files on your PC.
+          
+          **Updating from v1.x**  
+          Save and export your characters first. Choose **Menu → Check for updates → Install and restart**. This updates the app inside your existing launcher. Open the NPC Index and Atlas once online to cache their data (about 211 MB). For a fully bundled installation, or if your version has no update menu, download the EXE instead. Keep using the same browser profile for local saves. Use **Menu → Import from file** if you change profiles.
+          
+          Windows EXE SHA-256 `__EXE__`
+          
+          HYRULE-STABLE v2.0.0 sha256:a6bff31ae695d96db2696ac38250d102becf62f6cf4c7c69c09385165ca9487e
+          '@
+          $body.Replace('__EXE__',$sha) | Set-Content notes.md -Encoding utf8NoBOM
+          gh release create v2.0.0 out/Hyrule5E.exe --target $env:TARGET --title 'Hyrule 5E v2.0.0' --notes-file notes.md --latest
+          if ($LASTEXITCODE) { throw 'Release creation failed' }
+          gh release download v2.0.0 --pattern Hyrule5E.exe --dir verify
+          if ($LASTEXITCODE -or (Get-FileHash verify/Hyrule5E.exe -Algorithm SHA256).Hash -ne $sha) { throw 'Release verification failed' }
+          if ((gh api repos/$env:GH_REPO/releases/latest --jq .tag_name) -ne 'v2.0.0') { throw 'Latest release not updated' }
