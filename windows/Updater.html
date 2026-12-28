@@ -1,0 +1,88 @@
+<!doctype html><meta charset="utf-8"><title>Hyrule 5E</title><body style="background:#14382e;color:#fff3c4">Opening Hyrule 5E…<script>(()=>{
+'use strict';
+const base='v2.0.0',repo='garmar1300/Hyrule-Character-Builder',api='https://api.github.com/repos/'+repo,official='https://github.com/'+repo+'/releases/tag/';
+const version=/^v(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
+function newer(a,b){if(!version.test(a)||!version.test(b))return false;const x=a.slice(1).split('.'),y=b.slice(1).split('.');for(let i=0;i<3;i++)if(+x[i]!==+y[i])return +x[i]>+y[i];return false}
+function release(r,current){
+ if(!r||r.draft!==false||r.prerelease!==false||!r.published_at||!newer(r.tag_name,current)||r.html_url!==official+r.tag_name)return null;
+ const match=String(r.body||'').match(/^HYRULE-STABLE (v[0-9.]+) sha256:([a-f0-9]{64})\r?$/m);
+ if(!match||match[1]!==r.tag_name)return null;
+ return {tag:r.tag_name,sha:match[2],notes:r.body.replace(match[0],'').trim().slice(0,4000)}
+}
+async function valid(x){
+ if(!x||!version.test(x.tag)||typeof x.html!=='string'||!x.html.startsWith('<!doctype html>')||!x.html.includes('<meta name="hyrule-version" content="'+x.tag+'">'))return false;
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(x.html));
+ return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')===x.sha
+}
+const bundled=()=>new TextDecoder().decode(Uint8Array.from(atob('@@APP@@'),c=>c.charCodeAt(0)));
+let db,state={},active=base,offer=null,busy=false;
+function openStore(){return new Promise((ok,fail)=>{
+ const req=indexedDB.open('HyruleStableUpdates',1);req.onupgradeneeded=()=>req.result.createObjectStore('app');
+ req.onerror=req.onblocked=()=>fail(Error('Storage unavailable'));req.onsuccess=()=>ok(req.result)
+})}
+function store(value){return new Promise((ok,fail)=>{
+ const tx=db.transaction('app',value?'readwrite':'readonly'),table=tx.objectStore('app'),op=value?table.put(value,'version'):table.get('version');
+ tx.oncomplete=()=>ok(op.result);tx.onabort=()=>fail(tx.error)
+})}
+const saves=()=>({characters:localStorage.getItem('hyrule-character-builder-v1'),encounter:localStorage.getItem('hyrule.dm.v1'),date:new Date().toISOString(),version:active});
+async function get(path,raw=false){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+ try{const r=await fetch(api+path,{credentials:'omit',cache:'no-store',redirect:'error',signal:controller.signal,headers:{Accept:raw?'application/vnd.github.raw+json':'application/vnd.github+json'}});
+ if(!raw&&r.status===404)return null;
+ if(!r.ok)throw Error('GitHub returned '+r.status);
+ return raw?await r.text():await r.json()}finally{clearTimeout(timer)}
+}
+function panel(){
+ const $=id=>document.getElementById(id),dialog=$('releasePanel'),msg=$('releaseText'),install=$('installRelease'),check=$('checkRelease'),back=$('rollbackRelease');
+ $('releaseVersion').textContent=active+' · Stable channel';
+ $('releaseMenu').onclick=()=>{$('menu').open=false;dialog.showModal();lookup(false)};
+ $('closeRelease').onclick=()=>dialog.close();
+ back.hidden=active===base;
+ $('backupRelease').hidden=!state.backup;
+ $('backupRelease').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(state.backup)],{type:'application/json'}));a.download='Hyrule-backup-'+state.backup.version+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+ };
+ function lock(on){busy=on;check.disabled=install.disabled=back.disabled=on}
+ async function lookup(auto){
+ if(busy)return;
+ if(!db){msg.textContent='Update storage is unavailable. Offline play is still available.';return}
+ lock(true);install.hidden=true;msg.textContent='Checking GitHub Releases…';
+ try{
+ const r=await get('/releases/latest');offer=release(r,active);
+ if(!offer){msg.textContent=r?'No newer approved release.':'No published release found. You can keep playing offline.';return}
+ msg.textContent=offer.tag+' is available.\n\n'+offer.notes+'\n\nSave your active character first. Installing reloads the app and disconnects Live Party. Saved characters and encounters are backed up locally.';
+ install.hidden=false;
+ if(auto&&offer.tag!==state.skip&&!dialog.open)dialog.showModal()
+ }catch{msg.textContent='Could not check GitHub. Keep playing offline and try again later.'}finally{lock(false)}
+ }
+ check.onclick=()=>lookup(false);
+ install.onclick=async()=>{
+ if(busy||!offer||!confirm('Install '+offer.tag+' and reload? Unsaved edits will be lost.'))return;
+ lock(true);msg.textContent='Downloading and checking the release…';
+ try{
+ const file=await get('/contents/Hyrule.html?ref='+offer.tag,true);
+ const update={...offer,html:file};
+ if(!await valid(update))throw Error('Unexpected version or checksum');
+ const latest=release(await get('/releases/latest'),active);
+ if(!latest||latest.sha!==offer.sha||latest.tag!==offer.tag)throw Error('Release changed');
+ await store({current:update,previous:state.current||null,backup:saves()});location.reload()
+ }catch{msg.textContent='Update could not be verified or saved. Your installed version is unchanged.';lock(false)}
+ };
+ back.onclick=async()=>{
+ if(busy||!state.current||!confirm('Return to the previous version? Save your character first. Current saves will be retained.'))return;
+ lock(true);
+ try{await store({current:state.previous||null,skip:state.current.tag,backup:state.backup});location.reload()}catch{msg.textContent='Could not roll back.';lock(false)}
+ };
+ if(db)lookup(true)
+}
+async function boot(){
+ let html=bundled();
+ try{
+ db=await Promise.race([openStore(),new Promise((_,fail)=>setTimeout(fail,4000))]);state=await store()||{};
+ if(location.hash!=='#factory'&&state.current&&newer(state.current.tag,base)&&await valid(state.current)){html=state.current.html;active=state.current.tag}
+ }catch{db=null}
+ window.hyrulePack=base;document.open();document.write(html);document.close();panel()
+}
+boot()
+})();
+</script></body>

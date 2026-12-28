@@ -1,0 +1,3 @@
+Hyrule.html -text
+assets/*.bin binary
+windows/Updater.html text eol=lf
