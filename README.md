@@ -1,21 +1,27 @@
-# Hyrule 5E v2.0.0
+# Hyrule 5E v2.1.0
 
-[Download Hyrule5E.exe for Windows x64](https://github.com/garmar1300/Hyrule-Character-Builder/releases/download/v2.0.0/Hyrule5E.exe) · [Release notes](https://github.com/garmar1300/Hyrule-Character-Builder/releases/tag/v2.0.0)
+[Download Hyrule5E.exe for Windows x64](https://github.com/garmar1300/Hyrule-Character-Builder/releases/download/v2.1.0/Hyrule5E.exe) · [Release notes](https://github.com/garmar1300/Hyrule-Character-Builder/releases/tag/v2.1.0)
 
-One Windows download includes the character builder, sheets, encounter tracker, Live Party, Atlas 4.4 and the NPC Index. Open a local map from a character card or jump from one of seven mapped regions to its residents. The index covers 205 NPCs and five player miniatures. The Atlas and guide contain DM material, including dungeon and encounter details.
+The Windows app combines the character builder, character sheets, encounters, Live Party, the Atlas and the NPC Index.
 
-## Windows
+**NPC Index** · Open the figure filter and choose **Campaign cast** to see the 85 additions. The guide now has 290 NPC entries and five player figures. The new entries include 65 with miniature portraits and 20 supporting characters with lettered crests. Click a portrait to enlarge it. Use the design buttons to switch poses, outfits and TaleSpire listings. The original character codes, pins and session note keys are unchanged.
 
-Save Hyrule5E.exe in a permanent folder and open it. This unsigned x64 launcher uses the Windows .NET Framework and opens the app in Edge, Chrome or the default browser. It keeps a verified local copy of the application in %LOCALAPPDATA%\Hyrule5E. Allow about 300 MB of free space in addition to the download. No separate map or NPC download is required. Live Party, links and update checks need a connection.
+**Atlas 4.5** · Open **Atlas → Local maps** and choose **Castle Town Festival** or **Arbiter’s Grounds**. Explore the Festival of Many Roads, its board and GM directory. Dungeon V includes the rebuilt D05 board with seven spiral stairs, all three keyed maps, the High Cell and 60 × 30 battle maps. Turn on the 5-foot grid or reveal the concealed routes on tiers I and III. The updated TaleSpire arena is larger than the illustrated map.
 
-## Updating
+**DM material** · The NPC Index and Atlas contain campaign spoilers. Use the starting table maps when sharing an unexplored floor with players.
 
-Save your character first and export a backup from the menu. In an existing updater-enabled installation choose **Menu → Check for updates → Install and restart**. This updates the application inside the existing launcher. Open both reference tabs once online to download and cache the guide and maps, about 211 MB in total. If your browser clears its storage or cannot cache large files, use the new EXE for offline access.
+## Updating and installing
 
-To replace the launcher itself, close the old app and use the new EXE instead of your previous shortcut. Keep the same Windows account, browser and profile for saved data. Use **Menu → Import from file** if you change profiles or launch locations. An older standalone HTML file without an updater requires the new download.
+Save and export your characters, then choose **Menu → Check for updates → Install and restart**. Open the NPC Index and Atlas once online to cache the files. Previously cached, unchanged map parts are reused. A complete reference download is about 269 MB. Opening the Atlas can take a minute on a slower computer.
+
+For a fresh installation or a fully offline copy of both reference sections, open the new unsigned Windows x64 executable. Allow 400 MB of free space in addition to the download. Use the same Windows account and browser profile for saved data. If you change profiles, choose **Menu → Import from file** to restore a character. Live Party, external links and update checks need a connection.
+
+The launcher uses the Windows .NET Framework and opens Edge, Chrome or the default browser. It keeps a verified copy in `%LOCALAPPDATA%\Hyrule5E`.
 
 ## Building
 
-Use Node.js 22 or newer on x64 Windows with the .NET Framework 4.x compiler. Run `node tests/ability-scores.cjs` and `node windows/build.cjs` from the repository root. The build verifies the compressed reference files, embeds them and the update-enabled app in `out/Hyrule5E.exe`, then runs a test extraction and compares the results. The launcher writes only to the test directory when invoked with `--test-extract`.
+Use Node.js 22 or newer on x64 Windows with the .NET Framework 4.x compiler. Run `node tests/ability-scores.cjs`, `node tests/campaign.cjs` and `node windows/build.cjs` from the repository root. The build verifies the compressed reference files, embeds them and the update-enabled app in `out/Hyrule5E.exe`, then runs a test extraction and compares the results. The launcher writes only to the test directory when invoked with `--test-extract`.
 
 Hyrule.html is the versioned payload used by the existing update service. Preserve its exact bytes when publishing the SHA-256 release marker. The manifest in assets describes the ordered parts of each gzip stream. Each individual part is checked against a digest embedded in Hyrule.html before use. The original project credits and rules references remain in the application.
+
+The miniature file in `assets/miniatures.json` records the source model name and SHA-256 for every rendered portrait, including alternate designs. The names and story cards are separate from players’ device-local saves. Release workflows are scoped to their designated revision. A normal commit does not publish a player update.

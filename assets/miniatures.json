@@ -1,0 +1,1166 @@
+{
+  "CT01": {
+    "title": "Hyrule5E - Hylian Sunwatch Guard",
+    "modelSHA256": "d0be9bd47bb61fce474fad709eb41c2b7229e891d2951fcb72429151d871def4"
+  },
+  "CT02": {
+    "title": "Hyrule5E - Hylian Guard - Watch Captain",
+    "modelSHA256": "69d8d2d35f47b6ccf01ad2cf6b851ac686e3b51705e2f997932dbc53eb5ecd87"
+  },
+  "CT03": {
+    "title": "Hyrule5E - Hylian Guard - Gate Warden",
+    "modelSHA256": "33321b20f1d66bd2b8e799f3d27cdfe085f872daa8762b805730bd2b2bae65cd"
+  },
+  "CT04": {
+    "title": "Hyrule5E - Hylian Guard - Wall Archer",
+    "modelSHA256": "12e25fc58766c5373934284d669e4f975310ef57fb34b8a7916bdc87829511ae"
+  },
+  "CT05": {
+    "title": "Hyrule5E - Hylian Guard - Night Watch",
+    "modelSHA256": "1a3367591f96842bd6eb6d01bce6de0698c3b6a9e90d94874ec850f478b6c9f1"
+  },
+  "CT06": {
+    "title": "Hyrule5E - Hylian Guard - Standard Bearer",
+    "modelSHA256": "a0eb61f0da7ffd584bc2bffe7de97004c14bb31dc07ec3d11163310c42cdfbb9"
+  },
+  "CT07": {
+    "title": "Hyrule5E - Hylian Guard - Battlement Arbalist",
+    "modelSHA256": "67c5a71878b23afd788239e33c83dc81d1e30298cbb2d0b4d510a05bf4b695b9"
+  },
+  "CT08": {
+    "title": "Hyrule5E - Hylian Guard - Canal Watch",
+    "modelSHA256": "fcc59f9c45a80dd5ae78dab392ee478461a9ec367d08010f02841bfee54c0858"
+  },
+  "CT09": {
+    "title": "Hyrule5E - Hylian Guard - Royal Escort",
+    "modelSHA256": "eef9f5006a62d18da8f96e007f04be3be8ab5d8737d4f836a218aba29342a3d5"
+  },
+  "CT10": {
+    "title": "Hyrule5E - Hylian Guard - Tunnel Patrol",
+    "modelSHA256": "c28bc43a0bf9874ce8e7da11da2ce79576fe166f74976b43e79c82ff60c740e5"
+  },
+  "CT11": {
+    "title": "Hyrule5E - Castle Town - Baker",
+    "modelSHA256": "72ffa02e4a87bb36cdbb011dda5dbe114ca7570e86b99119638f9012702ae008"
+  },
+  "CT12": {
+    "title": "Hyrule5E - Castle Town - Blacksmith",
+    "modelSHA256": "c1cd79b68a8d3e21c2a4a11ccef511a33ce359a383dd6b0cdf86d9a687cda989"
+  },
+  "CT13": {
+    "title": "Hyrule5E - Castle Town - Florist",
+    "modelSHA256": "4d9996c3be16daae06a3461b2914a54aba4313bd30322622b4a0db2c99f0b611"
+  },
+  "CT14": {
+    "title": "Hyrule5E - Castle Town - Fishmonger",
+    "modelSHA256": "c43be096b1f9e17eb2ac97f09f13a27e150e74c2f6ccd6ef2cbf376fe3bcf9c3"
+  },
+  "CT15": {
+    "title": "Hyrule5E - Castle Town - Royal Courier",
+    "modelSHA256": "4385311444b3770c5e0aa1467c01291fa0e54386815016b283480cae01168ca1"
+  },
+  "CT16": {
+    "title": "Hyrule5E - Castle Town - Apothecary",
+    "modelSHA256": "7ee8039a992c29d77914ac3038a8128d15537f66f23ed505a0d6238a5658453b"
+  },
+  "CT17": {
+    "title": "Hyrule5E - Castle Town - Minstrel",
+    "modelSHA256": "3ebc04b8860b91c805218d171a5d93899bf76da45ebf52d1b92c1647772e1d4c"
+  },
+  "CT18": {
+    "title": "Hyrule5E - Castle Town - Fruit Seller",
+    "modelSHA256": "efd9062b2c239836366987c85a76682bc52d614c0e3a19f4721918f5f1ec6a85"
+  },
+  "CT19": {
+    "title": "Hyrule5E - Castle Town - Noblewoman",
+    "modelSHA256": "17aabf7f187efa2360ededdae0b071d2add4d8d2a43c5d2fae473ada8a622922"
+  },
+  "CT20": {
+    "title": "Hyrule5E - Castle Town - Scholar",
+    "modelSHA256": "14ad718fdd9ef857a3039d9f2cf505821cfc6945ed5734f242235577d578095e"
+  },
+  "CT21": {
+    "title": "Hyrule5E - Castle Town - Innkeeper",
+    "modelSHA256": "7cd37b3baa9831662eb88e6b83f0672020d5ad8ae027d66c55d00ec1b9ccae01"
+  },
+  "CT22": {
+    "title": "Hyrule5E - Castle Town - Tailor",
+    "modelSHA256": "9ae2c7d1dcff643f26e66e1f9d3cb86749664cbdecf7d82449430bc3c92e2964"
+  },
+  "CT23": {
+    "title": "Hyrule5E - Castle Town - Locksmith",
+    "modelSHA256": "9b4ed59433ad4d06b98e0b6611523661063b893f8772dc697acab26f2f5a7be0"
+  },
+  "CT24": {
+    "title": "Hyrule5E - Castle Town - Cheesemonger",
+    "modelSHA256": "71faf73ca917e22cd7b5032a2d1598a09c6a1c9bd9d7cabf79cf180336a2c27c"
+  },
+  "CT25": {
+    "title": "Hyrule5E - Castle Town - Toymaker",
+    "modelSHA256": "6df9f65deed12e85ead4cabb90728e6e28a3d13e36005b15ca2c7d2800bd39ee"
+  },
+  "CT26": {
+    "title": "Hyrule5E - Castle Town - Town Crier",
+    "modelSHA256": "2381e1cd14aa2afb873959f005bad777d4b2af8a133ff07edc3a59df5ff185e6"
+  },
+  "CT27": {
+    "title": "Hyrule5E - Castle Town - Lamplighter",
+    "modelSHA256": "cd6e51d30953497df09ae4eba4fcf74833049499ea2367f165d6fdbc9fa5c1c1"
+  },
+  "CT28": {
+    "title": "Hyrule5E - Castle Town - Stable Hand",
+    "modelSHA256": "eae6be3ee745055300c3bd5742f47cd4490e7b6ec4b74142e7bfb3db91baf0b9"
+  },
+  "CT29": {
+    "title": "Hyrule5E - Castle Town - Rat Catcher",
+    "modelSHA256": "bafeec047d850b26d61a2a8d83daa5ab3fc5670ec3dd75962ad4af7fd3ea6986"
+  },
+  "CT30": {
+    "title": "Hyrule5E - Castle Town - Stonemason",
+    "modelSHA256": "b14f84be33f0fa2c2494589e77a272ca175c0fc927f6e4cb289f9be3b3754f57"
+  },
+  "CT31": {
+    "title": "Hyrule5E - Castle Town - Cartographer",
+    "modelSHA256": "8112361163569a1a588e997a3c5980997827c1f4d85168ed5042401f7fc118ca"
+  },
+  "CT32": {
+    "title": "Hyrule5E - Castle Town - Temple Keeper",
+    "modelSHA256": "0f96e28ae9b391b99d5dccd66950b5d1ce05b3cb7eefe7ff0ea9dd3a65a8bd66"
+  },
+  "CT33": {
+    "title": "Hyrule5E - Castle Town - Mask Seller",
+    "modelSHA256": "b852e631b1ff9d073ed7db1643042c0828f8e882df43fc0fdd637e89894bfb41"
+  },
+  "CT34": {
+    "title": "Hyrule5E - Castle Town - Cucco Keeper",
+    "modelSHA256": "849a770fee13e393c6829a0d403e9e14e67fbad68227fedc480e46aacbdc25fd"
+  },
+  "CT35": {
+    "title": "Hyrule5E - Castle Town - Court Mage",
+    "modelSHA256": "9471015c4a19e50748f2039958993e00e1e99b5e656d197679e2263c5b6eb15f"
+  },
+  "KK01": {
+    "title": "Hyrule5E - Sheikah Guard - Watch Captain",
+    "modelSHA256": "6906a322ce7d66071965f74a39d70174a5c321c28cb9fb38bf1ccddcee31cb48"
+  },
+  "KK02": {
+    "title": "Hyrule5E - Sheikah Guard - Gate Warden",
+    "modelSHA256": "545baa57bef16408bf47f16f08ff79216bd3632ed987238b900e6f8e33eef1a7"
+  },
+  "KK03": {
+    "title": "Hyrule5E - Sheikah Guard - Rooftop Archer",
+    "modelSHA256": "841cac7d06e263755ead28ff1097ccd11248fbbd4337b0504b1012be9f7d5b3e"
+  },
+  "KK04": {
+    "title": "Hyrule5E - Sheikah Guard - Twin Blades",
+    "modelSHA256": "c0cda768c4a044812a4ba56788036c97c86ad1620aded2c14d21c0227ce0e637"
+  },
+  "KK05": {
+    "title": "Hyrule5E - Sheikah Guard - Pass Sentinel",
+    "modelSHA256": "7de9e6742f3bf26e2846b20a19db0e63533fa2242c11d2fb532a14317ac31a99"
+  },
+  "KK06": {
+    "title": "Hyrule5E - Sheikah Guard - War Fan",
+    "modelSHA256": "c75cecf6a87121953c9df97744760a10d81f32110d60ebed3ac481bc3c9c630d"
+  },
+  "KK07": {
+    "title": "Hyrule5E - Sheikah Guard - Shadow Scout",
+    "modelSHA256": "a90c5a503d0a42ce80bfde444eac654777e325f94cdf956878be0e516f2987c5"
+  },
+  "KK08": {
+    "title": "Hyrule5E - Sheikah Guard - Night Patrol",
+    "modelSHA256": "8dddea13b7c1a3d5db6a5cacbec4c82301fd8757e4903ad1b9adbd49c2c5b6d3"
+  },
+  "KK09": {
+    "title": "Hyrule5E - Sheikah Guard - Shrine Guard",
+    "modelSHA256": "e81216e57d2e5331fcd8c7570b859ee3f2f96b7e130631cd69fe22d9f495f364"
+  },
+  "KK10": {
+    "title": "Hyrule5E - Sheikah Guard - Longblade",
+    "modelSHA256": "75bdeeaae01bc92a13b5d32173fe77c790aeb69b506124faf769bdbd820ffb8b"
+  },
+  "KK11": {
+    "title": "Hyrule5E - Kakariko - Village Elder",
+    "modelSHA256": "94a64b4eaaaa4268fa91940efa6a339e5105a7e638eaf1da73a9fde9032dc202"
+  },
+  "KK12": {
+    "title": "Hyrule5E - Kakariko - Shrine Attendant",
+    "modelSHA256": "5dbf90ee18779ec35aed40bcd0cc3f35b25b20e948a967bc83d37eafaa3ae29f"
+  },
+  "KK13": {
+    "title": "Hyrule5E - Kakariko - Lens Maker",
+    "modelSHA256": "9111b8cf2d14ff6cdac06cf7d5675b3a037c27cc9c016b421607b7b4e7fc6560"
+  },
+  "KK14": {
+    "title": "Hyrule5E - Kakariko - Plum Gardener",
+    "modelSHA256": "efd82ad81bdc049f784affc59be24ac2f54d13bc14fdb0348fe9154055c4811d"
+  },
+  "KK15": {
+    "title": "Hyrule5E - Kakariko - Pumpkin Farmer",
+    "modelSHA256": "8369d820c5e761f545c16026c9d91573d4a20d8fab9a66f0da2de62c4002c778"
+  },
+  "KK16": {
+    "title": "Hyrule5E - Kakariko - Cucco Keeper",
+    "modelSHA256": "abd5a30acef1c74e64859672db8add523c726569781d10d33c8a450b45dfeb0a"
+  },
+  "KK17": {
+    "title": "Hyrule5E - Kakariko - Silk Weaver",
+    "modelSHA256": "d25113f424de30ef13bb0e12867857396e6da2effe9ad48e1f5955d37e31a345"
+  },
+  "KK18": {
+    "title": "Hyrule5E - Kakariko - Tea House Host",
+    "modelSHA256": "008d0c5081b644a9a9c716fe11e29afa83fd2cdbe24f4452250eb7f4d3c909b9"
+  },
+  "KK19": {
+    "title": "Hyrule5E - Kakariko - Record Keeper",
+    "modelSHA256": "950ca36baa9dc14a9a4310c0b1b54eb6c7813e597f66ccb7f085bc7f1036b139"
+  },
+  "KK20": {
+    "title": "Hyrule5E - Kakariko - Carpenter",
+    "modelSHA256": "da60d662c966423bb438b68cfee8adec17093735a4bcb5910d8f2e8fe0438922"
+  },
+  "KK21": {
+    "title": "Hyrule5E - Kakariko - Potter",
+    "modelSHA256": "dde9efdf1dd08ab04f4976e669efba5b4c33413581b0c9281f29030601d2a189"
+  },
+  "KK22": {
+    "title": "Hyrule5E - Kakariko - Herbalist",
+    "modelSHA256": "ab686d9fe8cc0c504c99dca0989e45644ab6754a1c0eeef19409640cd543a25a"
+  },
+  "KK23": {
+    "title": "Hyrule5E - Kakariko - Post Runner",
+    "modelSHA256": "1830d3bb5ebc8ddbf8c2d87787855d8899f6275c4a27d079c775d8696f88de08"
+  },
+  "KK24": {
+    "title": "Hyrule5E - Kakariko - Orchard Picker",
+    "modelSHA256": "2944c4f13aeac1e69820667bfaeefc8a156b49f5d3e56790c13bfcf8525c7bea"
+  },
+  "KK25": {
+    "title": "Hyrule5E - Kakariko - Relic Scholar",
+    "modelSHA256": "f7ec96a074e7d927c9cb77fc76c9b66e816555229c5acd90164a6dd421db944a"
+  },
+  "KK26": {
+    "title": "Hyrule5E - Kakariko - Bamboo Piper",
+    "modelSHA256": "f18fe071cec96447fdd7fe2538bea5968d34c678eb347cdf7629fcd5e8ac4e7b"
+  },
+  "KK27": {
+    "title": "Hyrule5E - Kakariko - Parasol Seller",
+    "modelSHA256": "d70ab23542dc4f941f55ad753dac5107cd0af737374a79cb901677d0fa329c5c"
+  },
+  "KK28": {
+    "title": "Hyrule5E - Kakariko - Lantern Maker",
+    "modelSHA256": "d9fab97f7d23995b5f99c7ad2eb6b94c30eb8bace89fd397bd6fc437afd5436e"
+  },
+  "KK29": {
+    "title": "Hyrule5E - Kakariko - Pinwheel Child",
+    "modelSHA256": "c1acad9ed61a8f653a7991bb5b2b6957256298fcc8b836541a0c0fd722f5eefa"
+  },
+  "KK30": {
+    "title": "Hyrule5E - Kakariko - Kite Child",
+    "modelSHA256": "23f27b8287f06c7e4aa4f3f6d117a53093747c958de088e2136505a439569de7"
+  },
+  "GO01": {
+    "title": "Hyrule5E - Goron Guard - Gate Maul",
+    "modelSHA256": "8725a55d0558caeeda22bd2427cd4fa3e346635e2e64263929d474add318a923"
+  },
+  "GO02": {
+    "title": "Hyrule5E - Goron Guard - Iron Club",
+    "modelSHA256": "d88f9d89084a46d2e6068fa8f58cbec60bab20613c63a2d5d7bd0653b36e26d3"
+  },
+  "GO03": {
+    "title": "Hyrule5E - Goron Guard - Crater Captain",
+    "modelSHA256": "a6e132570b402613e510552aba0fbc5ef88f9a6ada02a8c22de44a0f96ec33dd"
+  },
+  "GO04": {
+    "title": "Hyrule5E - Goron Guard - Forge Twins",
+    "modelSHA256": "9250f5973f4690615d1dcf0c63ebd5abeb6eb1e05c41193ca52933cff038f787"
+  },
+  "GO05": {
+    "title": "Hyrule5E - Goron Guard - Tunnel Watch",
+    "modelSHA256": "e621f0345d434842c92ba55fd68842ab5324bf12491dac1f9179af8350508564"
+  },
+  "GO06": {
+    "title": "Hyrule5E - Goron Guard - Basalt Breaker",
+    "modelSHA256": "878af95a7b8b1f1c6a62764056630ce923b03c47668f11ab4c786a066db76b4a"
+  },
+  "GO07": {
+    "title": "Hyrule5E - Goron Guard - Rampart Guard",
+    "modelSHA256": "9e0210f656b47e744b82abc5f4c5cb740a7e9750487b833f3879db8e78ae930f"
+  },
+  "GO08": {
+    "title": "Hyrule5E - Goron Guard - Chain Warden",
+    "modelSHA256": "de262efa6279b3aa344c56c42bf8d1d8ef71e45e4fb9a984c216267548d63f9c"
+  },
+  "GO09": {
+    "title": "Hyrule5E - Goron Guard - Ridge Patrol",
+    "modelSHA256": "0ddac7750ba33df77acdebb67fe20d0e9944c432a9650333a9ca3e02abaa9943"
+  },
+  "GO10": {
+    "title": "Hyrule5E - Goron Guard - Ember Veteran",
+    "modelSHA256": "4c29de141c35184552b69f2662c8331048d0c0194ad1e86254199b5d8111a6cc"
+  },
+  "GO11": {
+    "title": "Hyrule5E - Goron City - Ore Miner",
+    "modelSHA256": "52e58f5887f48d63b3893e588f5d1472c8730a64a0e8bc35a79f57a51b06a51e"
+  },
+  "GO12": {
+    "title": "Hyrule5E - Goron City - Rock Chef",
+    "modelSHA256": "ab84d1942367a87632174091a9377163ac4b7b18847ac706900dcbc0dfba92b9"
+  },
+  "GO13": {
+    "title": "Hyrule5E - Goron City - Gem Cutter",
+    "modelSHA256": "7fce76618646243da60f1b95b9030d656ed644ac708565d630d91da2e7e82585"
+  },
+  "GO14": {
+    "title": "Hyrule5E - Goron City - Stone Mason",
+    "modelSHA256": "9de9ef5e69cc3224d6be97227a00a5cf54cd2967f0a173a2f22ee9ccb314f2fd"
+  },
+  "GO15": {
+    "title": "Hyrule5E - Goron City - Hot Spring Host",
+    "modelSHA256": "4f0725ed27838a559b2360cfdf623164e4fa89725d0b40604645a4857521df02"
+  },
+  "GO16": {
+    "title": "Hyrule5E - Goron City - Drummer",
+    "modelSHA256": "7375624558b5816b011ff80e624d90f326709f9e433f66bf7690fd867941740d"
+  },
+  "GO17": {
+    "title": "Hyrule5E - Goron City - Map Maker",
+    "modelSHA256": "b583f77e373e860a357ddcbf78f51736d48f6611536c8e2c08eeeb3413d788d9"
+  },
+  "GO18": {
+    "title": "Hyrule5E - Goron City - Ore Porter",
+    "modelSHA256": "fc180728e0fe6bf95702ee65b753623e6c48a1c55bda2d369f0c0defa2ac2175"
+  },
+  "GO19": {
+    "title": "Hyrule5E - Goron City - Mountain Elder",
+    "modelSHA256": "d9d4bed4ecdb833c536bdf3c021e4f94b9a9ac77a7aaf051c2f075c6aa689d82"
+  },
+  "GO20": {
+    "title": "Hyrule5E - Goron City - Rock Roaster",
+    "modelSHA256": "39c0b87859f92daefd1643811c9336b678c60c5b5ec6fd1f296406a115923239"
+  },
+  "GO21": {
+    "title": "Hyrule5E - Goron City - Tunnel Guide",
+    "modelSHA256": "ebec4842a62f6d72b2c0cfcad63da017624d0bf319d6a2db4d00f788e1d1daf9"
+  },
+  "GO22": {
+    "title": "Hyrule5E - Goron City - Potter",
+    "modelSHA256": "c279f956a85093fbbf9525cc926d9b1696e1ec257f8a20c9b16936e3b96f58db"
+  },
+  "GO23": {
+    "title": "Hyrule5E - Goron City - Flower Seller",
+    "modelSHA256": "30bb6962aacc7c9af62699a8f7a76512392daec6a829fe92e0f8e43425366153"
+  },
+  "GO24": {
+    "title": "Hyrule5E - Goron City - Rail Engineer",
+    "modelSHA256": "a13671a468eddc63825828968643f04194e1e3fe9359a67f7d06fe538ed7ace7"
+  },
+  "GO25": {
+    "title": "Hyrule5E - Goron City - Young Roller",
+    "modelSHA256": "caf371150888ca18d344d5f1f15699f861b96a1c03bbecbe4396c19c4e7e72d6"
+  },
+  "GO26": {
+    "title": "Hyrule5E - Goron City - Kiln Smith",
+    "modelSHA256": "d3b1d013675dc169dfd9c08a4459406d9362f415a584d1813edf80b3d7670d14"
+  },
+  "GO27": {
+    "title": "Hyrule5E - Goron City - Horn Player",
+    "modelSHA256": "47aa3f30274c2ac82edded44a4ddca626cc228dcbc6c43e921abbaf3d0780bcb"
+  },
+  "GO28": {
+    "title": "Hyrule5E - Goron City - Gem Merchant",
+    "modelSHA256": "4484a20ddb3215e990a437e07777b4b32d682e53967d9f91074f9a6c5a937e9c"
+  },
+  "GO29": {
+    "title": "Hyrule5E - Goron City - Boulder Lifter",
+    "modelSHA256": "05b19520e3ceb2745c2ba36ad3e2be78e94663ebdcba4f6b095bc5742a206c15"
+  },
+  "GO30": {
+    "title": "Hyrule5E - Goron City - Storyteller",
+    "modelSHA256": "e1aeca85dc56a63fe377b57e0e7c7f5bfa9f8196cdacda19822990d3f67c54d4"
+  },
+  "RI01": {
+    "title": "Hyrule5E - Rito Guard - Sky Captain",
+    "modelSHA256": "a9bed82bfe79ab4eea728e661a46afa8b945658209f6e934cfec7cd040e0441c"
+  },
+  "RI02": {
+    "title": "Hyrule5E - Rito Guard - Gale Archer",
+    "modelSHA256": "ed733aef77defccf252cedc659891a46b6f9ccea18d664b2cebbd0ffc492c3df"
+  },
+  "RI03": {
+    "title": "Hyrule5E - Rito Guard - Snow Scout",
+    "modelSHA256": "b80dabcd0f37898ae60c6d322cc69c3ea6b7082726f2ddb7a364ee295399e04d"
+  },
+  "RI04": {
+    "title": "Hyrule5E - Rito Guard - Ember Archer",
+    "modelSHA256": "9cc1ee89f7dd156670bf0e316363421a53882865b8dea73396226e62d15b0bf5"
+  },
+  "RI05": {
+    "title": "Hyrule5E - Rito Guard - Dusk Sentry",
+    "modelSHA256": "a45013a5c4a5b4eeb642f2072b5e2abae27d90cdabcf217a663d66a33e559942"
+  },
+  "RI06": {
+    "title": "Hyrule5E - Rito Guard - Cliff Ranger",
+    "modelSHA256": "77adaf1aa87293a215fdecdae36654100e619ff336652da8ca4d3f41b14746df"
+  },
+  "RI07": {
+    "title": "Hyrule5E - Rito Guard - Twin Blades",
+    "modelSHA256": "5c87117d0f14a6efc41fa6ae0ba9b429bca148a189970fca77a8bb4d114bd763"
+  },
+  "RI08": {
+    "title": "Hyrule5E - Rito Guard - Bridge Guard",
+    "modelSHA256": "9ffe2186f99ea9e4bd0f2cef6cc5912aae7b4d368384a8777b9224ef5bafadaa"
+  },
+  "RI09": {
+    "title": "Hyrule5E - Rito Guard - Wind Runner",
+    "modelSHA256": "c56ca3f1a9c6e021380faebe02d35789961303af7fe298eab4d9ebcde453baf7"
+  },
+  "RI10": {
+    "title": "Hyrule5E - Rito Guard - Talon Fencer",
+    "modelSHA256": "2a67fbf8a21f5ed220543f962f345522327e01d5184ef3a1f073ada68f5abf49"
+  },
+  "RI11": {
+    "title": "Hyrule5E - Rito Village - Concertina Player",
+    "modelSHA256": "f4b1255bfaa181007a60946ce530c938813ffed1c85afc42b414615d7e6c721d"
+  },
+  "RI12": {
+    "title": "Hyrule5E - Rito Village - Village Elder",
+    "modelSHA256": "588ee72ef4e77896595fa9f0a1a59d0ada5362ad1ece521924f59ef92590802d"
+  },
+  "RI13": {
+    "title": "Hyrule5E - Rito Village - Mail Carrier",
+    "modelSHA256": "88ddde7883a19630106c3640fd23c32c0c9ff8a68f517099fd0c7f5c70694556"
+  },
+  "RI14": {
+    "title": "Hyrule5E - Rito Village - Pipe Player",
+    "modelSHA256": "d89e7273b260f5d82e19fd268be23bcceb813db55b14f45b59d97bf3827f9ea5"
+  },
+  "RI15": {
+    "title": "Hyrule5E - Rito Village - Cartographer",
+    "modelSHA256": "391ff73b02dbfd38238efa7fec89dc5678bf0fe9ed5fef30be4165c3465d578e"
+  },
+  "RI16": {
+    "title": "Hyrule5E - Rito Village - Fletcher",
+    "modelSHA256": "9d58b91e305f3215460032ea6154252069cf869cbff9e521d4660e93cf04879e"
+  },
+  "RI17": {
+    "title": "Hyrule5E - Rito Village - Loom Keeper",
+    "modelSHA256": "4cf26a5b5b17ec8d300b297066c8a77976bd47a6a223967be04365598d340ee0"
+  },
+  "RI18": {
+    "title": "Hyrule5E - Rito Village - Bread Baker",
+    "modelSHA256": "c90464a7d90f2cdcdace079227abdc3c6092f8c47aaf3384a6b15cf8f4ebb448"
+  },
+  "RI19": {
+    "title": "Hyrule5E - Rito Village - Lake Fisher",
+    "modelSHA256": "b87adbcb02bf37197021fdb2bf12c753b81652694da9715380a188272dad1f88"
+  },
+  "RI20": {
+    "title": "Hyrule5E - Rito Village - Herbalist",
+    "modelSHA256": "5c86082d936fc2edd87ce6ad8bdd2ff01be17d4d52d3140f26e8f1cefb65af56"
+  },
+  "RI21": {
+    "title": "Hyrule5E - Rito Village - Clay Potter",
+    "modelSHA256": "6c1a28b1705d4df6be79532250949ca4aeb87f83789bddd32e3079b12925067d"
+  },
+  "RI22": {
+    "title": "Hyrule5E - Rito Village - Bridgewright",
+    "modelSHA256": "8b6f1f3c9713bcbf490721e8d24962f197cd26cd1451a89c7382997fbbeffc8d"
+  },
+  "RI23": {
+    "title": "Hyrule5E - Rito Village - Gem Trader",
+    "modelSHA256": "969f9fcdae87b8d5ee5aa52a17003ae42fae64e09767a97590379a53f91d893e"
+  },
+  "RI24": {
+    "title": "Hyrule5E - Rito Village - Innkeeper",
+    "modelSHA256": "91531118539a531e36e406084fcc3aa604ab91b7277a3b52a751215c65d14f7e"
+  },
+  "RI25": {
+    "title": "Hyrule5E - Rito Village - Kite Flyer",
+    "modelSHA256": "6550686fd2f6c55f1fded51eac787470c8e4261ffdc10292511474cb3eb9ce49"
+  },
+  "RI26": {
+    "title": "Hyrule5E - Rito Village - Weather Reader",
+    "modelSHA256": "5067d511edf46ff263056cccc1644c7468fb805358f30e41be70f21e4a145bff"
+  },
+  "RI27": {
+    "title": "Hyrule5E - Rito Village - Wind Dancer",
+    "modelSHA256": "15919dc897a75f355e021688523e1291b7d45f650e678c3c3e623e97a2760c24"
+  },
+  "RI28": {
+    "title": "Hyrule5E - Rito Village - Shrine Keeper",
+    "modelSHA256": "87e617857220cf95ca824dfa9d52eac58d1b6f5c31ba8c9ff4845e7f5fcd9aa2"
+  },
+  "RI29": {
+    "title": "Hyrule5E - Rito Village - Fruit Seller",
+    "modelSHA256": "c6b5a6d6f10a70b6dd244f29069ed3b337cb4553c621f3d0bec8e40ecc202512"
+  },
+  "RI30": {
+    "title": "Hyrule5E - Rito Village - First Flight",
+    "modelSHA256": "9e1bcb9efe54ca99eb16f8cb0e06d539e802e60669bcd1c989aad3be863acbc2"
+  },
+  "ZD01": {
+    "title": "Hyrule5E - Zora Guard - Cascade Captain",
+    "modelSHA256": "654694fc9c79e9e3d2e64b9d319e6967da624a62499bf80074172ad3d55f4b4e"
+  },
+  "ZD02": {
+    "title": "Hyrule5E - Zora Guard - Pearl Sentinel",
+    "modelSHA256": "39eaac0e92ae1587c5e9271e4a9f257b42429efa4032322922580e2138b2ec87"
+  },
+  "ZD03": {
+    "title": "Hyrule5E - Zora Guard - Riptide Diver",
+    "modelSHA256": "b0c5c1dac13bd5ce88539ced684065049d52141c1e5d324c7fa7e09a99300ecf"
+  },
+  "ZD04": {
+    "title": "Hyrule5E - Zora Guard - Reef Warden",
+    "modelSHA256": "2a672a82ebbd0d7359b95401d4fb6ed0499ac8977293efb7777bfae3fa594115"
+  },
+  "ZD05": {
+    "title": "Hyrule5E - Zora Guard - Moonpool Watch",
+    "modelSHA256": "1ce9b53c325213701a6bfca2fb293ce2854262a34f90f23339d5bb648f29ff60"
+  },
+  "ZD06": {
+    "title": "Hyrule5E - Zora Guard - Gate Lancer",
+    "modelSHA256": "2be129be01c0d72a582b89352404280e0dd984ffea69cba46477505c3bff21f0"
+  },
+  "ZD07": {
+    "title": "Hyrule5E - Zora Guard - Rapids Scout",
+    "modelSHA256": "f9afbc0ea85b514a32e228fbb173f1aa3a4a691592275e56acc4530dab6cbd67"
+  },
+  "ZD08": {
+    "title": "Hyrule5E - Zora Guard - Deepwater Pike",
+    "modelSHA256": "635f03cc812c5c4a4b93af64ea10a3b7acbaf0d8dcd7e38273d38f9cd015427f"
+  },
+  "ZD09": {
+    "title": "Hyrule5E - Zora Guard - Spring Escort",
+    "modelSHA256": "e86f8ac4dc61d0e36afc4dbf8b24e8a254656f7238a08f72457cfb4c639f72c0"
+  },
+  "ZD10": {
+    "title": "Hyrule5E - Zora Guard - Breakwater Guard",
+    "modelSHA256": "29846b01d413b5b1d739b65577d813afd5c6086fa395468a4760846b50c3d7d3"
+  },
+  "ZD11": {
+    "title": "Hyrule5E - Zora Domain - High Elder",
+    "modelSHA256": "e2bad59da9e4b47ae5ce1058e03b11f3ac0e86f9ee19e69c34accb693c67136b"
+  },
+  "ZD12": {
+    "title": "Hyrule5E - Zora Domain - Reef Councillor",
+    "modelSHA256": "c9354c1f9307d17a36f75b69f71a0b6c2c0eab4db3546e940fa52a2069b90f61"
+  },
+  "ZD13": {
+    "title": "Hyrule5E - Zora Domain - Pearl Diver",
+    "modelSHA256": "66dc58254f4cade347807be1a8ad2fd07ec6af31fe0bed3ce82fb00f957f750f"
+  },
+  "ZD14": {
+    "title": "Hyrule5E - Zora Domain - Spring Healer",
+    "modelSHA256": "58e13df08df4873b694f9180055c8b8c50d69d0c5637023a19dc9acf5b2a4175"
+  },
+  "ZD15": {
+    "title": "Hyrule5E - Zora Domain - Tide Harpist",
+    "modelSHA256": "69a422af6163e2a19a62e87a5e4833c35c8604de698668445b8049c9482a1e65"
+  },
+  "ZD16": {
+    "title": "Hyrule5E - Zora Domain - Shell Herald",
+    "modelSHA256": "2dce9240e26aeaadb005bcc148c7fcac62c9f520721ec63817bc13a4db1a0eb4"
+  },
+  "ZD17": {
+    "title": "Hyrule5E - Zora Domain - Canal Pilot",
+    "modelSHA256": "fcf55bc0f6d14c1a1f0e3819d56c7f9e5b48a50989b8bad81e4f2dc563ef6164"
+  },
+  "ZD18": {
+    "title": "Hyrule5E - Zora Domain - Reef Gardener",
+    "modelSHA256": "2b36c064fa3e02856b73a362ec60f21477e318fcbdb3f4df028f9f09ab4bf94b"
+  },
+  "ZD19": {
+    "title": "Hyrule5E - Zora Domain - Water Archivist",
+    "modelSHA256": "a08545f9927e806905dc27913712cda84f880dd512eb4f3f8ccb20e6debdd385"
+  },
+  "ZD20": {
+    "title": "Hyrule5E - Zora Domain - Glassworker",
+    "modelSHA256": "419d0250fe4fa731d057c68131f41165bc18cc64762a1610afc2cfdf00fbf622"
+  },
+  "ZD21": {
+    "title": "Hyrule5E - Zora Domain - Shell Merchant",
+    "modelSHA256": "b326057011c27e62ad5be162d03ced0f1c4445785b9924ac2bd7a358c683e142"
+  },
+  "ZD22": {
+    "title": "Hyrule5E - Zora Domain - Sluice Engineer",
+    "modelSHA256": "40b2667403273088c606a35b540c37ade3de107a2348771087e07c1c88cc997d"
+  },
+  "ZD23": {
+    "title": "Hyrule5E - Zora Domain - River Cook",
+    "modelSHA256": "4a9dc6f8d25296ab43ff3ee6c1dc50daa1c724dec9e16bbb1159fc04b8790003"
+  },
+  "ZD24": {
+    "title": "Hyrule5E - Zora Domain - Moon Priestess",
+    "modelSHA256": "0bba0376068a9c9dbf0b0d944f11096bb6c7edeba15f0d0ad012fb0af3b84a27"
+  },
+  "ZD25": {
+    "title": "Hyrule5E - Zora Domain - Bubble Chaser",
+    "modelSHA256": "4600893bc123262659251f6fc9ca0daa74c0ce3a3d9345bbdadc28e34324c4bc"
+  },
+  "ZD26": {
+    "title": "Hyrule5E - Zora Domain - Pool Dancer",
+    "modelSHA256": "ef4f60fef505c437ad17b578afbef3964c5f48155ef76f7dd2d938ffb662936c"
+  },
+  "ZD27": {
+    "title": "Hyrule5E - Zora Domain - Courier",
+    "modelSHA256": "15be15e5d3ae5306c12efc3d12efcd2c7b870d97156cdd98fd5d932b5db09db1"
+  },
+  "ZD28": {
+    "title": "Hyrule5E - Zora Domain - Beacon Keeper",
+    "modelSHA256": "8cba764d01e55ae76c66879c204ea7075ea70171fa6584585ac8fc205d498ec5"
+  },
+  "ZD29": {
+    "title": "Hyrule5E - Zora Domain - Lily Seller",
+    "modelSHA256": "16362609a09a332bf34bd83213bb7f82bde314f098b51f0f267346d52213ada4"
+  },
+  "ZD30": {
+    "title": "Hyrule5E - Zora Domain - Turtle Friend",
+    "modelSHA256": "defbe8cc8ce7c832d60ecc5ae7503887b0d47951a876c534d3431e35e6b14f12"
+  },
+  "GT01": {
+    "title": "Hyrule5E - Gerudo Guard - Sun Captain",
+    "modelSHA256": "52216f782c56b5bab08224288b4bc9ccc5fd91bd495af1031e0a9cd3a9d470f2"
+  },
+  "GT02": {
+    "title": "Hyrule5E - Gerudo Guard - Gate Sentry",
+    "modelSHA256": "40d6ec9a52b7f4d4d706ff379f11e663755e5586372f737a9ed03caf9f2eadd4"
+  },
+  "GT03": {
+    "title": "Hyrule5E - Gerudo Guard - Dune Patrol",
+    "modelSHA256": "818657308943b66d60f2843c85bd972d08633346c7276171e4747272a3db12e6"
+  },
+  "GT04": {
+    "title": "Hyrule5E - Gerudo Guard - Palace Lancer",
+    "modelSHA256": "de064fe0e9e6db70a4b7cd1c03728b6a76ecd78fe56c8b0d29104444dbb4bbf4"
+  },
+  "GT05": {
+    "title": "Hyrule5E - Gerudo Guard - Pass Warden",
+    "modelSHA256": "a580afec517b402587caf45ded5e3d4ce5cae8d0f7017272fa084c188ed40a31"
+  },
+  "GT06": {
+    "title": "Hyrule5E - Gerudo Guard - Greatblade",
+    "modelSHA256": "a98e9f3c96414011751cdc6e69afff806a93ba66c704a92d8b54716e8d002f53"
+  },
+  "GT07": {
+    "title": "Hyrule5E - Gerudo Guard - Shield Guard",
+    "modelSHA256": "a6ab9fd9861d7a0eaccf354cfc21239b09924edb875a6f2a864e4a07fad32d68"
+  },
+  "GT08": {
+    "title": "Hyrule5E - Gerudo Guard - Night Watch",
+    "modelSHA256": "2da2c4a0c2c3ec28adc68cc054b3f976bb24534f8b76c66610b6f551c7113933"
+  },
+  "GT09": {
+    "title": "Hyrule5E - Gerudo Guard - Wall Archer",
+    "modelSHA256": "2cb1264ea863679a854819c3b6bfdf5150c9d3757cbfa95a15c4c37a16860033"
+  },
+  "GT10": {
+    "title": "Hyrule5E - Gerudo Guard - Oasis Scout",
+    "modelSHA256": "fdb3b09cddd64d91835026b27a2d38263a54432db91132d89af3ab6b0daae8db"
+  },
+  "GT11": {
+    "title": "Hyrule5E - Gerudo Town - Town Elder",
+    "modelSHA256": "126fb971e51a6667b60908762819f1045c3512c38f3f1c292ca9ee3c54df6980"
+  },
+  "GT12": {
+    "title": "Hyrule5E - Gerudo Town - Gem Merchant",
+    "modelSHA256": "ada7015d735af74e52271f6ba8fc54fc76a7389307663a53cd29ad891be242ab"
+  },
+  "GT13": {
+    "title": "Hyrule5E - Gerudo Town - Sand Seal Racer",
+    "modelSHA256": "8152e0a2e138aa67a6968aba044ea4a0f5ebd5cbd149ea454b00decdc46cdac3"
+  },
+  "GT14": {
+    "title": "Hyrule5E - Gerudo Town - Spice Trader",
+    "modelSHA256": "93c1a5897c39e6b16c47d77b2075e0aa816cca047e445d500fc4cec0e93d1491"
+  },
+  "GT15": {
+    "title": "Hyrule5E - Gerudo Town - Swordsmith",
+    "modelSHA256": "dba56790ff4831f0278663f82206af3fa8a5050cab1c8d1632f0e1cbb3868bd4"
+  },
+  "GT16": {
+    "title": "Hyrule5E - Gerudo Town - Rug Weaver",
+    "modelSHA256": "2321aa228b36efbd1f9bad865ad9c476cd36a740e947aa114f9076913724ca7c"
+  },
+  "GT17": {
+    "title": "Hyrule5E - Gerudo Town - Water Bearer",
+    "modelSHA256": "91deec52d13b0f88cd552958e880f17254938e95c2b23f1390b4507b2a27172c"
+  },
+  "GT18": {
+    "title": "Hyrule5E - Gerudo Town - Bazaar Baker",
+    "modelSHA256": "e146054499a5541c20b21f2de6117c7ef922d3e1ea66bd965282d754f7926117"
+  },
+  "GT19": {
+    "title": "Hyrule5E - Gerudo Town - Caravan Guide",
+    "modelSHA256": "aa7aa50f4be14f52f6fb1e6d9b4ea76d6339f4a0418aebcf95a1d710e254e595"
+  },
+  "GT20": {
+    "title": "Hyrule5E - Gerudo Town - Perfumer",
+    "modelSHA256": "a9a235ec818509848a8f7da32f67ba8ca763c7456e8c2d92892245f00068d351"
+  },
+  "GT21": {
+    "title": "Hyrule5E - Gerudo Town - Court Dancer",
+    "modelSHA256": "42e673a06fae5d968de166389a3ca43cc7332dd42ac7f652ff914ad0b525bd3f"
+  },
+  "GT22": {
+    "title": "Hyrule5E - Gerudo Town - Oasis Healer",
+    "modelSHA256": "8456e1ddb9565b2bee348f05499663b2545d555aad6949abfa3c06402be0e3ef"
+  },
+  "GT23": {
+    "title": "Hyrule5E - Gerudo Town - Caravan Scribe",
+    "modelSHA256": "adf8fb96b91d3f7ed9aaed5e5598c220fab85ad44e07ece55fba7ea5e19afea3"
+  },
+  "GT24": {
+    "title": "Hyrule5E - Gerudo Town - Lantern Maker",
+    "modelSHA256": "ef846ec4c0faf9517a46738130fd526badb6f88f0d60c5a8ca340c33a4603d5e"
+  },
+  "GT25": {
+    "title": "Hyrule5E - Gerudo Town - Fruit Seller",
+    "modelSHA256": "67f879f2ef81c6837a7cb3b8b04c3e14d03ea0deda3e1531faf39b3b01379c6c"
+  },
+  "GT26": {
+    "title": "Hyrule5E - Gerudo Town - Drum Leader",
+    "modelSHA256": "4d8431ac79ff4e7737a3ee316494b0f9609979e8eccc19b6482bfa8bc92ddd18"
+  },
+  "GT27": {
+    "title": "Hyrule5E - Gerudo Town - Star Reader",
+    "modelSHA256": "31aa6fd5e12e050a20f2844a696030b7f438da70155944dd5da29aee570ae9ac"
+  },
+  "GT28": {
+    "title": "Hyrule5E - Gerudo Town - Jeweler",
+    "modelSHA256": "ecec31f06000bf12d28e1ab21dc8ae721dfc9df19415bfe6bd2a6c5c39c50f36"
+  },
+  "GT29": {
+    "title": "Hyrule5E - Gerudo Town - Tea House Host",
+    "modelSHA256": "f3314c266735a51fd0c7a55ccc1ae471bff7d35b615f83baca64583d9d60fd80"
+  },
+  "GT30": {
+    "title": "Hyrule5E - Gerudo Town - Keeper of Oaths",
+    "modelSHA256": "13dbb325ec83689e70ddccc1dd6828976d6670ebde917b3afa7dc53f3886ff3a"
+  },
+  "KF01": {
+    "title": "Hyrule5E - Kokiri - Trail Scout",
+    "modelSHA256": "d96a844bbc067b5c92d20c6a2fbea66975847826cb6bb7b96e77ebd496d8e5b7"
+  },
+  "KF02": {
+    "title": "Hyrule5E - Kokiri - Flower Tender",
+    "modelSHA256": "8814eb7c3ba29155bba960ffbb1fb69a52a53059356a7ab81b0cf6cbbe02e572"
+  },
+  "KF03": {
+    "title": "Hyrule5E - Kokiri - Drummer",
+    "modelSHA256": "72a33a1198e8cce5dac709db0bea0f620608cf2f413195deacb5f4a50a3f38f5"
+  },
+  "KF04": {
+    "title": "Hyrule5E - Kokiri - Pond Angler",
+    "modelSHA256": "4a066be6236e4e989682520a145401f237096525e184dc6193eb8e2f17e6ef7b"
+  },
+  "KF05": {
+    "title": "Hyrule5E - Kokiri - Story Keeper",
+    "modelSHA256": "41080997219b099430d40fce7d10f4be7e981d0ef69defe564d668e034fc2a1e"
+  },
+  "KF06": {
+    "title": "Hyrule5E - Kokiri - Acorn Knight",
+    "modelSHA256": "11a4cb4de4f5efe5c5b113267d0fa24169be3d3330ce854cac3dc008edacd8d6"
+  },
+  "KF07": {
+    "title": "Hyrule5E - Kokiri - Mushroom Picker",
+    "modelSHA256": "baec07acf36c9359a2b49ef70a039400225d9f48cc991081938931958f0043d0"
+  },
+  "KF08": {
+    "title": "Hyrule5E - Kokiri - Reed Piper",
+    "modelSHA256": "2db069518bd9c15feb0b46bbe4525ec42caf887f7c325c4da58e0458d6ab5998"
+  },
+  "KF09": {
+    "title": "Hyrule5E - Kokiri - Beetle Chaser",
+    "modelSHA256": "b58dd2917cd348f2a23864005f46b73ba0bf6443c15b12fcb43558c3fa449219"
+  },
+  "KF10": {
+    "title": "Hyrule5E - Kokiri - Kite Runner",
+    "modelSHA256": "c4aebbbe30a5d105615593121b45695c34f39e5c655c8a0099a8b979edabd9b1"
+  },
+  "KF11": {
+    "title": "Hyrule5E - Korok - Path Marker",
+    "modelSHA256": "b7053a04e83fee52810d42bfd7741e766b65dca9cb7f2bb6537843ee887f6b1b"
+  },
+  "KF12": {
+    "title": "Hyrule5E - Korok - Bee Friend",
+    "modelSHA256": "a7d4623af071e4a2ab1f682469b4b48cd831f84e76c8138923f056e6a51f3113"
+  },
+  "KF13": {
+    "title": "Hyrule5E - Korok - Seed Rattler",
+    "modelSHA256": "12fa9794adfa366e2131d1db1417854fd9e16e38e6b5ae418ebb2be7eb9f3167"
+  },
+  "KF14": {
+    "title": "Hyrule5E - Korok - Pond Sailor",
+    "modelSHA256": "72b8de00aaa41e5f2f88b16b2585ce494e0cf12638f1d43f171818048a07673a"
+  },
+  "KF15": {
+    "title": "Hyrule5E - Korok - Moth Keeper",
+    "modelSHA256": "744ac82e1e86b61f7ca45bf39aa41802d84c1d66dc1f239c02e0b0fcecc998b8"
+  },
+  "KF16": {
+    "title": "Hyrule5E - Korok - Leaf Champion",
+    "modelSHA256": "63900363bbb9d077520a062a4251bcfc1b42c0f9f8cb5a5bb6a97142a8d1d48e"
+  },
+  "KF17": {
+    "title": "Hyrule5E - Korok - Toadstool",
+    "modelSHA256": "4b93fb8f7c9c2ae70c3f0ffffbdfbce3abf260fb0602cec53165f55fb2bf60ef"
+  },
+  "KF18": {
+    "title": "Hyrule5E - Korok - Whistle Player",
+    "modelSHA256": "bde8c28bca483a0082eac78826c2d2bd53172173e9a954ac280a8c649c182418"
+  },
+  "KF19": {
+    "title": "Hyrule5E - Korok - Stag Beetle",
+    "modelSHA256": "91d7800d3ff244c517a5b80ebb6a1f2cc93002d63db0b2230fd93198a33fc2f0"
+  },
+  "KF20": {
+    "title": "Hyrule5E - Korok - Breeze Rider",
+    "modelSHA256": "e13fa37ecd050ec280acf873293e77eec377f84593308dafb60e11d90b29bb39"
+  },
+  "PC01": {
+    "title": "Hyrule5E - Thistle - Skull Kid Forest Sage",
+    "modelSHA256": "c44bef96829633bf119a2e9dafd3f3fae1d850ebffe4d877ea290d11e16758bc"
+  },
+  "PC02": {
+    "title": "Hyrule5E - Gerudo - Fire Sage",
+    "modelSHA256": "870d14696713609059ab222bd0ac23345444d9092577fbf5f4373ef6a244318b"
+  },
+  "PC03": {
+    "title": "Hyrule5E - Skull Kid - Forest Sage",
+    "modelSHA256": "1e84026ef1b12866c4425bc9edf0d6c1a0a50515ab5b4552f4fe1856cca64242"
+  },
+  "PC04": {
+    "title": "Hyrule5E - Kokiri Opportunist - Survivor Smile",
+    "modelSHA256": "344b2b63b029d1f6d3e9e994ff253003d2b8ccb2d37ce78f5ef230c4a879ef2e"
+  },
+  "PC05": {
+    "title": "Hyrule5E - Kokiri Opportunist - Survivor",
+    "modelSHA256": "5fe6e229f558393a264a26cfaa41cf58680746898a78abbd048514fc7ff1b2bd"
+  },
+  "LN01": {
+    "title": "Hyrule5E - Rook, the Aspiring Knight",
+    "modelSHA256": "6fd7caaf6aa997b4a5f11a83ba2b892e1be833abcc720a3f85bdc530e1b7c3f8"
+  },
+  "KF21": {
+    "title": "Hyrule5E - Pipwick, the World’s Greatest Adventurer",
+    "modelSHA256": "2b3948d7fb0dee7a65912539953ae322605d38dae9eefcec0281acc514a96ead"
+  },
+  "LN03": {
+    "title": "Hyrule5E - Doctor Tallow",
+    "modelSHA256": "8c47a05bc6bd4ad34df0cbc19d948c7a386544db11a61c2fac5028284d496a4c"
+  },
+  "LN06": {
+    "title": "Hyrule5E - Oruun, the Wandering Mountain",
+    "modelSHA256": "f11bb7badcdfbb760c39909869cedfa342b4f6940593aef206f9ca536c2ee9cb"
+  },
+  "LN06-1": {
+    "title": "Hyrule5E - Oruun - Sleeping Hill",
+    "modelSHA256": "45053f0d63d41c40660a17bef637e37da88460dc4d5bd84a44cc9caa265129f8"
+  },
+  "RI34": {
+    "title": "Hyrule5E - Companion Construct",
+    "modelSHA256": "a78a24ea0fe7229664acacaf845da18f9f3321c035501c30e73740fe923a4a0b"
+  },
+  "KF22": {
+    "title": "Hyrule5E - Morrow",
+    "modelSHA256": "eae7621eecc14b3770865f1d4385c94d783792386ca2cfd45344864aade29e9a"
+  },
+  "CT36": {
+    "title": "Hyrule5E - Vesper, Merchant of Impossible Things",
+    "modelSHA256": "d2b19d95629c808d56184ab4f06e4a4747e320e3d7aa47eacfc92d2b4c638f66"
+  },
+  "LN05": {
+    "title": "Hyrule5E - Silas Crowe",
+    "modelSHA256": "3bf09a78f08c0d96de942dfe5bce984d70de38fc8d477e81eed1f5f4de8558c9"
+  },
+  "LN02": {
+    "title": "Hyrule5E - General Ghorvak",
+    "modelSHA256": "a6b33514edb629cb077eed50d71450d57fb0c88dd98d1433d7fdd823a8aef133"
+  },
+  "LN02-1": {
+    "title": "Hyrule5E - General Ghorvak - Parley",
+    "modelSHA256": "83600b896ce29dcd3a2fbe6855274c7041342a1928187ba68f55cf6d298301d9"
+  },
+  "GT31": {
+    "title": "Hyrule5E - The Ivory Mask",
+    "modelSHA256": "7d3a0335658355cc4fff58be5410bc57a8fbb938ab466dad33730712c7321e91"
+  },
+  "KF23": {
+    "title": "Hyrule5E - Eira, the Girl Who Follows the Moon",
+    "modelSHA256": "aee3d13e6661e752f47643a44e4a36278978e478c6862bb03753f338fae9d17f"
+  },
+  "LN08": {
+    "title": "Hyrule5E - The Hollow Knight",
+    "modelSHA256": "01c447c5b852cb568bf1ed6f63304d69cfbcef5d6600736e3c9e95de0217b1e2"
+  },
+  "LN08-1": {
+    "title": "Hyrule5E - The Hollow Knight - Kneeling",
+    "modelSHA256": "417d64b21474ef83c2f663e4e12c11172c55787ece4d0295a7feefa213a9c93c"
+  },
+  "GO31": {
+    "title": "Hyrule5E - Darugo - Wayfarer",
+    "modelSHA256": "b82cc7da477e6a1f8f79d21d3a61e9863da477748d8f17729f8d7a794ca5bce6"
+  },
+  "GO31-1": {
+    "title": "Hyrule5E - Darugo - Wandering Fist",
+    "modelSHA256": "b7948d2238de6df986b4d483f750a59bf5c46e9c7e2bbdd4bf40eacf6939c9b4"
+  },
+  "CT37": {
+    "title": "Hyrule5E - Zant - The Twilight Charlatan",
+    "modelSHA256": "5a088ecf7186607141dca1f0268c7d678282bfab4becc50ac903165dbe3ce6ad"
+  },
+  "RW01": {
+    "title": "Hyrule5E - Vaati - Veiled Blade",
+    "modelSHA256": "2f45ed01939bee2c5d2e9a5a0075a39d018e7745a1ec4e883bf7d7e6b4d86038"
+  },
+  "RW01-1": {
+    "title": "Hyrule5E - Vaati - Wind Mage",
+    "modelSHA256": "cd9df3d4e057663bd395d3167b26b123267fa290eafbc7c8731ef3ebbff41f13"
+  },
+  "RI31": {
+    "title": "Hyrule5E - Kharos the Unconquered",
+    "modelSHA256": "7ed87861089fc8f82ac1993a4e8adf1abc1a6ab6d9129819f3758d4eb7eec7f1"
+  },
+  "ZD31": {
+    "title": "Hyrule5E - Ilyra - Keeper of Promises",
+    "modelSHA256": "d73113c32e047529fabd60e7492edb143072cd26a01053ee8ab50969af6053e1"
+  },
+  "ZD32": {
+    "title": "Hyrule5E - Brakk - Terror of the Shallows",
+    "modelSHA256": "ddf8f378c2b6f61f09d1b23d04e89a0eb580fa5f64dd2527554344e0c5f5da42"
+  },
+  "ZD33": {
+    "title": "Hyrule5E - Soryn - The River Duelist",
+    "modelSHA256": "adbc12292402f7bb2bad168c7b51de07db4c949b3ad525af4bb40feda5bf258f"
+  },
+  "KK31": {
+    "title": "Hyrule5E - Grandmother Sumi - The Retired Assassin",
+    "modelSHA256": "5910fad2dc5d27b202f59cd8ad4d4309d3815e33c47cbe5fc7085879e5812e9e"
+  },
+  "KK32": {
+    "title": "Hyrule5E - Renji - The Man Without a Face",
+    "modelSHA256": "09b504ea740378d2d8e187402a6ae5fd63295e3b5c290a2ff34f0eb6672149cf"
+  },
+  "KK33": {
+    "title": "Hyrule5E - Niko - The Shrine Burglar",
+    "modelSHA256": "8786b009a8f6b672aac3d50c6ac02251279fa7ac0dafb58f692858fe1ce28557"
+  },
+  "GT32": {
+    "title": "Hyrule5E - Zahira - Warden of an Empty Prison",
+    "modelSHA256": "ee9872104eb0d52d8b8c635edc17249a91e20711d5c3e27a46f06453e44d7f3c"
+  },
+  "GT33": {
+    "title": "Hyrule5E - Kassara - The Stormforged",
+    "modelSHA256": "ea1d5b21e0d9a122daba3ed43ddb046663b276301db0f1e318bc71597177402a"
+  },
+  "GT34": {
+    "title": "Hyrule5E - Mirasha - The Last Rider",
+    "modelSHA256": "c6a9c95ec80b3f9804b8257e1777fc62e81cb5ea2db4ef8887ae36251d0425c7"
+  },
+  "GT35": {
+    "title": "Hyrule5E - Dune - Mirasha’s Sand Seal",
+    "modelSHA256": "5c13e7d98e73ba2cf54bd10eaaf36315d03d9669e126159eaf6a8237e7e5b487"
+  },
+  "RI32": {
+    "title": "Hyrule5E - Varko - The Flightless Falcon",
+    "modelSHA256": "cba778734669a8bc730d4197c299559f27ab842479de5db18fdee3291180aa8d"
+  },
+  "RI33": {
+    "title": "Hyrule5E - Corvin - Keeper of Lost Songs",
+    "modelSHA256": "f64edf3f07221c092cb68a7cfa90d85e1d0f2d03b4c6b0d117ff72851b581c84"
+  },
+  "RI37": {
+    "title": "Hyrule5E - Pippa - The Storm Shepherd",
+    "modelSHA256": "1ddc5ae260725bcf0f3d2c2420d392fa05e8f0d79fdc9e3714f9258dd53b2db4"
+  },
+  "RI37-1": {
+    "title": "Hyrule5E - Pippa - Without Grumble",
+    "modelSHA256": "59d169d448728a1798a7aafb9b85bc0a987c9b2c3bd4333dc37e97cfd41619ea"
+  },
+  "RI38": {
+    "title": "Hyrule5E - Grumble - Living Thundercloud",
+    "modelSHA256": "5dc45b1a911e4a795cdd0487693db85e977f66e286d85ff340be0b02931fba5e"
+  },
+  "KF24": {
+    "title": "Hyrule5E - Nettle - The Bandit Queen",
+    "modelSHA256": "e514ccd9b2849bb737369fe58c0b70fa99d638f1f47665a5d7d7e2dc36af772a"
+  },
+  "KF25": {
+    "title": "Hyrule5E - Moss - The Forgotten Child",
+    "modelSHA256": "e024c756ddaa0d53221a7a35c4dafcbef7f0efc82ca5c0d60bb2b700a76f2b90"
+  },
+  "KF29": {
+    "title": "Hyrule5E - Brindle - The Great and Powerful",
+    "modelSHA256": "7ef22fee219b8609831c3f3de682c97340bfa1e42d8acfd79f236f13d39ab79e"
+  },
+  "GO32": {
+    "title": "Hyrule5E - Gorvakko - The Sword Eater",
+    "modelSHA256": "976293a568ebb06faa98b91a95e83e2fa21de140cd6aaf7da6728a18e0a7363f"
+  },
+  "GO33": {
+    "title": "Hyrule5E - Bouldrick - The Walking Vault",
+    "modelSHA256": "702bf503ac0b525c2ba695c262c116266189c299a398d89bad11130c34922d1e"
+  },
+  "GO34": {
+    "title": "Hyrule5E - Dorgath - The Mountain Listener",
+    "modelSHA256": "a89233ab24ff6fc046b4b0a8dd5bac0222c53fc56c3fb4cb095a24a4f891d3d4"
+  },
+  "CT38": {
+    "title": "Hyrule5E - King Rhoam Nohansen Hyrule",
+    "modelSHA256": "e02bb235d9a6d8f39d8938690177d6d93bcec3533a656443351688c7ba9f16e4"
+  },
+  "CT39": {
+    "title": "Hyrule5E - Princess Zelda - Traveling Attire",
+    "modelSHA256": "4c20926604f22718983a799fbeef3148c69ac60519f8793cacaca4e4bb7dc1bc"
+  },
+  "CT39-1": {
+    "title": "Hyrule5E - Princess Zelda - Royal Procession",
+    "modelSHA256": "75174d8953473c873bd40dea89f3a3a3550431b7cf4823210523b0c16f6327d2"
+  },
+  "CT39-2": {
+    "title": "Hyrule5E - Princess Zelda - Festival Disguise",
+    "modelSHA256": "144e0a1fdf5c04fd1df6b3f4f6504dbfaf238736ca8ff14e8ee64a0c5b9d84c3"
+  },
+  "CT39-3": {
+    "title": "Hyrule5E - Princess Zelda - Festival Disguise - Loftwing Plush",
+    "modelSHA256": "6e0c5f13cbf72781da7f4a44858a44353e36cf67c4dc3692bcedfa1aa41232a7"
+  },
+  "CT40": {
+    "title": "Hyrule5E - Impa - Royal Sheikah Guard",
+    "modelSHA256": "355fdfd4247a051892d663ee52132a1a4192a987c12d4553d0ef7e51bcf393d6"
+  },
+  "AG01": {
+    "title": "Hyrule5E - Ganondorf - The Arbiter's Grounds",
+    "modelSHA256": "34cc7710c36a0bca80c01ca64b9f882c20a3df2a085e86dd79f50e435767b7dc"
+  },
+  "AG01-1": {
+    "title": "Hyrule5E - Ganondorf - Gerudo Robes",
+    "modelSHA256": "bee7a8597f4471460c915573f506229ed9239cc45ec00c8350679534589e74f6"
+  },
+  "AG01-2": {
+    "title": "Hyrule5E - Ganondorf - The Chains Are Broken",
+    "modelSHA256": "32cd29097a2c85624b4d0bc28ec948a31c8d153163bbd698cf8d38405fa7e2f8"
+  },
+  "AG02": {
+    "title": "Hyrule5E - Zaretha - Chieftain of the Separatists",
+    "modelSHA256": "b82a78777b3b59ab7b511e93f149a4d841f975c81bc9b368f48ae4e9a355fc68"
+  },
+  "AG03": {
+    "title": "Hyrule5E - Koume - The Crimson Matron",
+    "modelSHA256": "4f33b1d3851eed6aaa142cb9e1b1676f99d29e71da52b13734cca7cb1fe143bd"
+  },
+  "AG04": {
+    "title": "Hyrule5E - Kotake - The Azure Matron",
+    "modelSHA256": "7ba4107297700e04bb1ed7fd1f4461b18f5f406907aee6485aea72d4a2184ef8"
+  },
+  "AG05": {
+    "title": "Hyrule5E - The Last Arbiter - Arbiter's Grounds",
+    "modelSHA256": "ed51766fb7d4cfac071b46db81398c6fce56c41945ad4b05ceb802ed7563a0db"
+  },
+  "FE01": {
+    "title": "Hyrule5E - Festival - Golden Cuccos Aldren",
+    "modelSHA256": "0838cf04b843c5bc8a85e2907e278879654fe0c6a8517a250e117f93dc91b673"
+  },
+  "FE02": {
+    "title": "Hyrule5E - Festival - Golden Cuccos Keela",
+    "modelSHA256": "b501240bf0ac35f0bb895e8139f437137a572587245d9fdad2ab9c98ecc54619"
+  },
+  "FE03": {
+    "title": "Hyrule5E - Festival - Golden Cuccos Dazro",
+    "modelSHA256": "be9580fc73492662cdaef786f90c505aef3502088af1000f6f4565aafe924022"
+  },
+  "FE04": {
+    "title": "Hyrule5E - Festival - Golden Cuccos Saphira",
+    "modelSHA256": "f9cdae605d96bf14ba67c1b615a4b3df4e9c6ab0e8333180fc71686474d44959"
+  },
+  "FE05": {
+    "title": "Hyrule5E - Festival - Golden Cuccos Natori",
+    "modelSHA256": "4b84e80d98858f98002c8393b7798450b8751fdf78ff0b528c1a4c4ac2c4828f"
+  },
+  "FE06": {
+    "title": "Hyrule5E - Festival - Granak",
+    "modelSHA256": "ffde437d1c1768d802035ec34171f88f04d9d0d428d9a808064b25cae6e3d526"
+  },
+  "FE07": {
+    "title": "Hyrule5E - Hibiki - The One-Man Troupe",
+    "modelSHA256": "e67c0b87a4e0811faa48fc2e1804a0f28f83d5b3f0bd08ca137ef855e6993078"
+  },
+  "FE08": {
+    "title": "Hyrule5E - Festival - Fortune Teller",
+    "modelSHA256": "4914358e629c7358a7c6445efd2c04b9420c9d7049de3af98f367875831cd96c"
+  },
+  "FE09": {
+    "title": "Hyrule5E - Festival - Horse Auctioneer",
+    "modelSHA256": "e46689936c1264ed086d3f1a183ed49351140fd869406f7c83c890e3c1178bcb"
+  },
+  "FE10": {
+    "title": "Hyrule5E - Festival - Menagerie Keeper",
+    "modelSHA256": "b7df0a99b4c847697247520ce6654a88086e4c851a0919f354a4133f7895e7d9"
+  },
+  "BW01": {
+    "title": "Hyrule5E - Bellmaw - With bell",
+    "modelSHA256": "36f2e1527391c0e9836acc68fa9c24aaa8708f0742c1a6ab5b02031c502bc1d6"
+  },
+  "BW01-1": {
+    "title": "Hyrule5E - Bellmaw - Without bell",
+    "modelSHA256": "513fc9ec1ae213356a2f5ccb7b520a584a5f4cf89ff43c04023516a7725cb720"
+  },
+  "LV01": {
+    "title": "Hyrule5E - Hollow Watcher - Activated",
+    "modelSHA256": "0f44b996f5b4672cbe70a7cd014d4376358e44f05d5bfdc97df95ff576d4739d"
+  },
+  "LV01-1": {
+    "title": "Hyrule5E - Hollow Watcher - Powered down",
+    "modelSHA256": "e8820591c456e80b42aa2ac1b3d28e6a795749b33a8d73e8a9fb2c4dd00a7bd4"
+  },
+  "AQ01": {
+    "title": "Hyrule5E - Veyrath",
+    "modelSHA256": "da6bfd9def72107836a5c731a1bd6d6d4daee6c36163e4eabccc4459d5bc7916"
+  },
+  "AQ01-1": {
+    "title": "Hyrule5E - Veyrath Fry",
+    "modelSHA256": "28487b14a60de4228ea9177a425ef0b354e90f75624b9ff7bf541179548d5207"
+  },
+  "HW01": {
+    "title": "Hyrule5E - Quillwake - Last Postmaster",
+    "modelSHA256": "5d813ec34cd08fdea1b6c31afa7ef42b6756b0d0bb4933065d0b9f3aa7e8652d"
+  },
+  "HW01-1": {
+    "title": "Hyrule5E - Quillwake - Bronze Automaton",
+    "modelSHA256": "54b06601b926d841cee0d523cc5f7411ad0881af3c7b39dce0ff08ac8991863a"
+  },
+  "FE11": {
+    "title": "Hyrule5E - Horse - Rowan",
+    "modelSHA256": "4f9139cac9609e8c4b0d0c9e8dc60d9e73e59dbb063b7f84a29b1c8f6d1f2a78"
+  },
+  "FE12": {
+    "title": "Hyrule5E - Horse - Patch",
+    "modelSHA256": "bfe30eaf1cba3ced71d59fb7789f33e389eb0bdaa179151b575b84fbb03609ef"
+  },
+  "FE13": {
+    "title": "Hyrule5E - Horse - Silvermere",
+    "modelSHA256": "c64c0ec11c5ec6053b137cc5c301f10ced896eb2a47f641a8e5e49a7b4e97e7e"
+  },
+  "FE14": {
+    "title": "Hyrule5E - Horse - Sundrop",
+    "modelSHA256": "12604940623dec3113f593e68a61b9d0c239ac66ca77bc96cf5a8136c4712714"
+  },
+  "FE15": {
+    "title": "Hyrule5E - Horse - Anvil",
+    "modelSHA256": "b4c561166e0b7f1ba64b029a70898785a7a8b47ce9480da154d4bda1f2944ae6"
+  },
+  "FE16": {
+    "title": "Hyrule5E - Horse - Gale",
+    "modelSHA256": "90f1e6d503e00d312152cd6c46d6596ce1f127885242ffb3a5f9d8dafc1c1b1f"
+  },
+  "FE17": {
+    "title": "Hyrule5E - Horse - Biscuit",
+    "modelSHA256": "426871e05fd4f1fc4c01af9ddc7265127bf618d14a970b8d761cc3fcaa0d3030"
+  },
+  "FE17-1": {
+    "title": "Hyrule5E - Horse - Biscuit Jump",
+    "modelSHA256": "a6d724fddae243d47d57b9a7537792ea5096b78813ec12615c61030b9d02e8fb"
+  }
+}

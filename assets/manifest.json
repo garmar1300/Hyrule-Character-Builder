@@ -1,21 +1,29 @@
 {
   "NPCs": {
-    "size": 10547136,
-    "sha": "f78407d1320bfc3fe140a9da2fac9b51418f1904300ee20f7bf00fe5b565fa9a",
+    "size": 21530809,
+    "sha": "7f2a9acd91ef86af8435a4586e76602ae88f541c26e4dbfc6ab4a6598f721819",
     "chunks": [
       {
         "file": "NPCs-000.bin",
-        "sha": "f1bb61e6953c1a71919d0565e771ff6094cc17e0dcee85f54784190c778c5e0e"
+        "sha": "4ccd4e57f5f8ed1ee6fa55fcfc442d56e4ad617bac135824473ddb4752bd0fa6"
       },
       {
         "file": "NPCs-001.bin",
-        "sha": "abf78986dae4cc92b1818edb2376ecba023a3c4a5662ba96f256b1742eccbe2c"
+        "sha": "ee9f9f4165b9f109b54a817821a1f8ff8f793da05bed93d6d2337b87cd73fb4b"
+      },
+      {
+        "file": "NPCs-002.bin",
+        "sha": "104eac0cb47ed45118d4edb31d3afcd8473079d899764b557a2cf86d2f1ceee2"
+      },
+      {
+        "file": "NPCs-003.bin",
+        "sha": "a522bc5d2840f47d30e8ff6b7ec5914c8128b91a933c840a17a6398d0f047a0f"
       }
     ]
   },
   "Atlas": {
-    "size": 280512613,
-    "sha": "4991fb617f0bdeecc67e4cfdb166749eeeb29f1295ddd5553ff954fca896c57f",
+    "size": 352446145,
+    "sha": "0ee1f621061c10b765bb011b5f9f5fb087714e4da16dc1d761bccb8f6f46373e",
     "chunks": [
       {
         "file": "Atlas-000.bin",
@@ -211,7 +219,55 @@
       },
       {
         "file": "Atlas-048.bin",
-        "sha": "7c1c2a4c8a89fbd06e91d9797601a40111f72704b77161705631dd60a8320a0b"
+        "sha": "276c1bbdeb980c152551f08510374708bce7e1c85e2bcd79cdd9c6ddc417e0ae"
+      },
+      {
+        "file": "Atlas-049.bin",
+        "sha": "aef5f0026cffa53bbd60a108c88a53401eb9b254d62f81707de1aaaf9634d8e6"
+      },
+      {
+        "file": "Atlas-050.bin",
+        "sha": "ff454319b8363893e36921a33cbd1b58ecaa0f250137ca23abf1ed6140a72542"
+      },
+      {
+        "file": "Atlas-051.bin",
+        "sha": "dfcf0edaa80747233e550f301323b35cc83f38cdb1ee2d7ee923dd94ae24dabf"
+      },
+      {
+        "file": "Atlas-052.bin",
+        "sha": "7c18103edca815dc8e3f2383fe4de1694d8dd08032266bee75767e22e0c54504"
+      },
+      {
+        "file": "Atlas-053.bin",
+        "sha": "f94f197dc10baae55c57be62d39820c2aa3c663c018f07372254a51eeb34f064"
+      },
+      {
+        "file": "Atlas-054.bin",
+        "sha": "c742b6d50349d55b81d4fb278bdc70202d8b8805512f05a722260e4823499f34"
+      },
+      {
+        "file": "Atlas-055.bin",
+        "sha": "6482ce2dd697cc3f7b863c918cc952c3c86eb1465b76c537ecaf746e6cb31c80"
+      },
+      {
+        "file": "Atlas-056.bin",
+        "sha": "4221cd8e7d3c3dcec9acd4524e95f49610985f8254265aa2561f5e2bea713159"
+      },
+      {
+        "file": "Atlas-057.bin",
+        "sha": "2c08dc4d3a1d308452c5daa27fce4796aa1b96287d12c56048327dace34887eb"
+      },
+      {
+        "file": "Atlas-058.bin",
+        "sha": "1901d1e8cf6fe6e7280d19e9308ec71ffd816ef0bc1e04e267fc7c7d472dda4b"
+      },
+      {
+        "file": "Atlas-059.bin",
+        "sha": "d15a71fab5661f6055ccc6c436efff368491cce6bf6cc292e1e2aba1d45b2d7e"
+      },
+      {
+        "file": "Atlas-060.bin",
+        "sha": "f21af4819117674a47384389eaa48997f86a486a7f6e60d3ade30a277b30ee02"
       }
     ]
   }

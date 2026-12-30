@@ -1,6 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>Hyrule 5E</title><body style="background:#14382e;color:#fff3c4">Opening Hyrule 5E…<script>(()=>{
 'use strict';
-const base='v2.0.0',repo='garmar1300/Hyrule-Character-Builder',api='https://api.github.com/repos/'+repo,official='https://github.com/'+repo+'/releases/tag/';
+const base='v2.1.0',repo='garmar1300/Hyrule-Character-Builder',api='https://api.github.com/repos/'+repo,official='https://github.com/'+repo+'/releases/tag/';
 const version=/^v(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
 function newer(a,b){if(!version.test(a)||!version.test(b))return false;const x=a.slice(1).split('.'),y=b.slice(1).split('.');for(let i=0;i<3;i++)if(+x[i]!==+y[i])return +x[i]>+y[i];return false}
 function release(r,current){

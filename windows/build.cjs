@@ -4,7 +4,7 @@ process.chdir(path.resolve(__dirname,'..'));
 const sha=d=>crypto.createHash('sha256').update(d).digest('hex');
 const read=file=>fs.readFileSync(file);
 const hash={},app=read('Hyrule.html');
-assert.ok(app.includes('<meta name="hyrule-version" content="v2.0.0">'));
+assert.ok(app.includes('<meta name="hyrule-version" content="v2.1.0">'));
 const wrapper=Buffer.from(read('windows/Updater.html').toString().replace('@@APP@@', app.toString('base64')));
 fs.mkdirSync('out',{recursive:true});
 fs.writeFileSync('out/CharacterBuilder.gz',zlib.gzipSync(wrapper));
@@ -31,7 +31,7 @@ execFileSync(path.join(process.env.WINDIR,'Microsoft.NET/Framework64/v4.0.30319/
  {windowsHide:true,stdio:'inherit'});
 execFileSync(exe,['--test-extract'],{windowsHide:true,timeout:120000});
 for(const [key,h] of Object.entries(hash)){
- const file=key==='CharacterBuilder'?'CharacterBuilder.html':'v2.0.0/'+key+'.html';
+ const file=key==='CharacterBuilder'?'CharacterBuilder.html':'v2.1.0/'+key+'.html';
  assert.equal(sha(read('out/test-extract/'+file)),h);
 }
 console.log('Windows extraction verified. SHA-256',sha(read(exe)),'app',sha(app));

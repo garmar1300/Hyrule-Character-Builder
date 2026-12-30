@@ -8,8 +8,8 @@ using System.Windows.Forms;
 [assembly:AssemblyTitle("Hyrule 5E")]
 [assembly:AssemblyProduct("Hyrule 5E")]
 [assembly:AssemblyDescription("Hyrule 5E - Definitive Edition")]
-[assembly:AssemblyVersion("2.0.0.0")]
-[assembly:AssemblyFileVersion("2.0.0.0")]
+[assembly:AssemblyVersion("2.1.0.0")]
+[assembly:AssemblyFileVersion("2.1.0.0")]
 
 internal static class Launcher
 {
@@ -72,7 +72,7 @@ internal static class Launcher
         {
             string root = test ? Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"test-extract")
                 : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Hyrule5E");
-            string refs = Path.Combine(root, "v2.0.0");
+            string refs = Path.Combine(root, "v2.1.0");
             Directory.CreateDirectory(refs);
             Install(refs, "NPCs", Hashes.NPCs);
             Install(refs, "Atlas", Hashes.Atlas);
@@ -83,7 +83,7 @@ internal static class Launcher
         catch (Exception e)
         {
             if (!test) MessageBox.Show("Hyrule 5E could not open.\n\n" + e.Message,
-                "Hyrule 5E v2.0.0", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                "Hyrule 5E v2.1.0", MessageBoxButtons.OK, MessageBoxIcon.Error);
             return 1;
         }
     }
