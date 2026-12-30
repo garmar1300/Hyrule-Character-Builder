@@ -1,0 +1,64 @@
+name: Publish Hyrule 5E v2.1.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-v2-1-0.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'garmar1300/Hyrule-Character-Builder' && github.event.before == '614ccc03f0cd11384c815ed2a9aaf3c2bd1fa9f0'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    env:
+      TARGET: 614ccc03f0cd11384c815ed2a9aaf3c2bd1fa9f0
+      GH_REPO: garmar1300/Hyrule-Character-Builder
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 614ccc03f0cd11384c815ed2a9aaf3c2bd1fa9f0
+          persist-credentials: false
+      - name: Test and build the single Windows executable
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $actual = (Get-FileHash Hyrule.html -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($actual -ne '3e14dbb9bc6b3d8c61b5607d5b04e90b9ff14fbed267b5a11ac5d013c6bd4736') { throw "Unexpected app checksum" }
+          node tests/ability-scores.cjs
+          if ($LASTEXITCODE) { throw 'Ability tests failed' }
+          node tests/campaign.cjs
+          if ($LASTEXITCODE) { throw 'NPC or Atlas validation failed' }
+          node windows/build.cjs
+          if ($LASTEXITCODE) { throw 'Build or extraction failed' }
+      - name: Publish the tested release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $sha = (Get-FileHash out/Hyrule5E.exe -Algorithm SHA256).Hash.ToLowerInvariant()
+          $body = @'
+          **[Download Hyrule5E.exe for Windows x64](https://github.com/garmar1300/Hyrule-Character-Builder/releases/download/v2.1.0/Hyrule5E.exe)**
+          
+          **NPC Index** · Open the figure filter and choose **Campaign cast** to see the 85 additions. The guide now has 290 NPC entries and five player figures. The new entries include 65 with miniature portraits and 20 supporting characters with lettered crests. Click a portrait to enlarge it. Use the design buttons to switch poses, outfits and TaleSpire listings. The original character codes, pins and session note keys are unchanged.
+          
+          **Atlas 4.5** · Open **Atlas → Local maps** and choose **Castle Town Festival** or **Arbiter’s Grounds**. Explore the Festival of Many Roads, its board and GM directory. Dungeon V includes the rebuilt D05 board with seven spiral stairs, all three keyed maps, the High Cell and 60 × 30 battle maps. Turn on the 5-foot grid or reveal the concealed routes on tiers I and III. The updated TaleSpire arena is larger than the illustrated map.
+          
+          **DM material** · The NPC Index and Atlas contain campaign spoilers. Use the starting table maps when sharing an unexplored floor with players.
+          
+          **Update or install**
+          
+          Save and export your characters, then choose **Menu → Check for updates → Install and restart**. Open the NPC Index and Atlas once online to cache the files. Previously cached, unchanged map parts are reused. A complete reference download is about 269 MB. Opening the Atlas can take a minute on a slower computer.
+          
+          For a fresh installation or a fully offline copy of both reference sections, open the new unsigned Windows x64 executable. Allow 400 MB of free space in addition to the download. Use the same Windows account and browser profile for saved data. If you change profiles, choose **Menu → Import from file** to restore a character. Live Party, external links and update checks need a connection.
+          
+          Windows EXE SHA-256 `__EXE__`
+          
+          HYRULE-STABLE v2.1.0 sha256:3e14dbb9bc6b3d8c61b5607d5b04e90b9ff14fbed267b5a11ac5d013c6bd4736
+          '@
+          $body.Replace('__EXE__',$sha) | Set-Content notes.md -Encoding utf8NoBOM
+          gh release create v2.1.0 out/Hyrule5E.exe --target $env:TARGET --title 'Hyrule 5E v2.1.0 — Campaign cast and Atlas 4.5' --notes-file notes.md --latest
+          if ($LASTEXITCODE) { throw 'Release creation failed' }
+          gh release download v2.1.0 --pattern Hyrule5E.exe --dir verify
+          if ($LASTEXITCODE -or (Get-FileHash verify/Hyrule5E.exe -Algorithm SHA256).Hash -ne $sha) { throw 'Release verification failed' }
+          if ((gh api repos/$env:GH_REPO/releases/latest --jq .tag_name) -ne 'v2.1.0') { throw 'Latest release not updated' }
